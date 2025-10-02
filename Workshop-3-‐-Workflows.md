@@ -1,0 +1,1 @@
+Workshop 3 – Running time/resource-intensive R or Python code as scripts/SLURM jobs. Parallelizing (for example to test multiple parameters or run the same thing for multiple datasets) using job arrays, or workflow managers like Snakemake and Nextflow.
