@@ -1,6 +1,13 @@
-For all the following commands, we are assusming you are in  
-``/varidata/researchtemp/hpctmp/`bbc_workshop_2025`/day1B/``. If you are not, you can always do:  
-`cd /varidata/researchtemp/hpctmp/bbc_workshop_2025/day1B/`
+For all the following commands in this section, we assume that you are in
+`/varidata/researchtemp/hpctmp/bbc_workshop_2025/day1B/`> .
+
+If not, you can navigate there by running:
+
+```sh
+
+cd /varidata/researchtemp/hpctmp/bbc_workshop_2025/day1B/
+```
+
 
 # Pipe"|"
 
