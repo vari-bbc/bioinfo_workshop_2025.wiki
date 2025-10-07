@@ -1,5 +1,5 @@
 For all the following commands in this section, we assume that you are in
-`/varidata/researchtemp/hpctmp/bbc_workshop_2025/day1B/`> .
+`/varidata/researchtemp/hpctmp/bbc_workshop_2025/day1B/`.
 
 If not, you can navigate there by running:
 
