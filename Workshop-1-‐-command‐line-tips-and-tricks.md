@@ -534,7 +534,7 @@ How did  `mkdir -p` help to prevent error?
 
 # House cleaning
 
-If you are happy with the workshop materia, and no long need the material, you can delete the working dir:
+If you are happy with the workshop materials, and no long need them, you can delete the working dir:
 
 `rm -rf ~/bbc_workshop_2025/day1B`
 
