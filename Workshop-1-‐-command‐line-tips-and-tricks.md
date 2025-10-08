@@ -52,10 +52,6 @@ Above pipe and direct combined two fastq files from two biological samples and z
 
 
 
-* * *
-
-
-
 ***
 # stdin, stdout, and stderr
 
