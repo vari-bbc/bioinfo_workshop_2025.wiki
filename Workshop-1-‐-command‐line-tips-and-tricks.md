@@ -1,16 +1,20 @@
+# Preparation
+
 For all the commands in this section. We first need to copy the workshop material to your home dir. 
 
 `mkdir -p ~/bbc_workshop_2025/day1B`
+
 `cd ~/bbc_workshop_2025/day1B`
 
-Next, we will use `rsync` to copy all the files from day1B dir in hpctmp to your home dir:
+Next, we will use `rsync` to copy all the files from day1B dir in hpctmp to your home dir: 
+
 `rsync -ahv /varidata/researchtemp/hpctmp/bbc_workshop_2025/day1B/ .`
 
 Now, you can check to see the content of the day1B dir by using:     
 `tree -L 2` 
 
 
-**Make sure to use tab key for auto-completion for more efficiecy and accuracy!**
+**Make sure to use the Tab key for auto-completion to improve efficiency and accuracy.**
 
 <br>
 
@@ -31,14 +35,12 @@ Below, we use pipe to extract information of interest from a metadata sheet of a
 
 ### Practice:
 
-`cd ~/bbc_workshop_2025/day1B`             
-
-`cd RNA_GSE123235/samplesheet`
+`cd ~/bbc_workshop_2025/day1B/RNA_GSE123235/samplesheet`             
 
 `cat SraRunTable_workshop.csv | cut -d"," -f 1-8 | head`
 
 
-The above command displays the first 10 rows of the metadata file. Note that this file is comma-delimited (it ends with .csv), and we use `cut` to extract specific sections from the standard input (stdin) by specifying the delimiter as a comma (,). Here, we are displaying only the first eight fields (columns). 
+The above command displays the first 10 rows of the metadata file. Note that this file is comma-delimited (it ends with .csv), and we use `cut` to extract specific sections from the standard input (**stdin**) by specifying the delimiter as a comma (,). Here, we are displaying only the first eight fields (columns). 
 
 <br>       
 
@@ -50,18 +52,17 @@ Here, we are counting how many samples were infected with LCMV (note, one row re
        
 <br>
 
-Lastly, if we want to redirect the standard output (stdout) into a new file, we can use the redirection operator `>` followed by the file name:      
+Lastly, if we want to redirect the standard output (**stdout**) into a new file, we can use the redirection operator `>` followed by the file name:      
 
 `cd ../raw_data`
 
-`cat SRR8269907_1.fastq.gz SRR8269911_1.fastq.gz | gzip > combined_CD8_LCMV.fastq.gz`    
+`cat SRR8269907_1.fq.gz SRR8269911_1.fastq.gz | gzip > combined_CD8_LCMV.fastq.gz`    
 
 
 The above pipeline of commands combines two FASTQ files from two biological samples and compresses them into a new file, `combined_CD8_LCMV.fastq.gz`.
 <br>
 <br>
 
-***
 # stdin, stdout, and stderr
 
 These three are the default data streams used by computer programs, especially in Unix-like systems. They are separate channels that a program uses to send information either to the user or to another program.     
@@ -88,7 +89,7 @@ Sometimes you may want to send stdout and stderr to different files:
 | --------- | ------------------------------------------------ |
 | `> file`  | Redirect stdout to a file                        |
 | `2> file` | Redirect stderr to a file                        |
-| `&> file` | (Bash) Redirect both stdout and stderr to a file |
+| `&> file` | Redirect both stdout and stderr to a file        |
 | `2>&1`    | Make stderr follow wherever stdout goes          |
 
 
@@ -102,7 +103,6 @@ Now try:
 
 <br>
 
-***
 
 # Single, double quote, and escape
 
