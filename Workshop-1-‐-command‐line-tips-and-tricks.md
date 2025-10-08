@@ -3,39 +3,60 @@ For all the following commands in this section, we assume that you are in
 
 If not, you can navigate there by running:
 
+***
+
 ```sh
 
 cd /varidata/researchtemp/hpctmp/bbc_workshop_2025/day1B/
 ```
 
 
-# Pipe"|"
+# Pipe "|"
 
-In Linux, a pipe is a mechanism allowing the standard output (stdout) of one command or process to be directed as the standard input (stdin) of another commandh or process. This creates a "pipeline" of commands where data flows sequentially from one to the next, such as:
+In Linux, a pipe is a mechanism that allows the standard output (stdout) of one command or process to be directed into the standard input (stdin) of another command or process. This creates a “pipeline” of commands where data flows sequentially from one to the next, such as:
 
-`command 1 | command 2 | command 3`
+`command 1 | command 2 | command 3`           
 
-Above, the output from command 1 is used as input for command 2, and the output from command 2 is used as input for command 3.
+In the above pipeline, the output from command 1 is used as input for command 2, and the output from command 2 is used as input for command 3.
 
-Pipe `|` in Linux functions very similarly as pipe operators in R: `%>%` or `|>` .
+Pipe `|` in Linux functions very similarly as pipe operators in R: `%>%` or `|>` .         
 
-Below, we are using pipe to get information that we are interested from a meta sheet from a GEO RNA-seq dataset. It is downloaded from GEO with acccession number [GSE123235](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE123235).
+
+
+Below, we use pipe to get information that we are interested from a meta sheet from a GEO RNA-seq dataset. It is downloaded from GEO [GSE123235](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE123235).   
+
 
 ### Commands of pipe examples:
 
-`cd /varidata/researchtemp/hpctmp/bbc_workshop_2025/day1B/RNA_seq_GSE123235/samplesheet`  
-`cat SraRunTable_workshop.csv | cut -d"," -f 1-8 | head`  
-will show you the first 10 rows of the meta file. Note, this file is comma delimited (ends with .csv), and we used `cut` to cut out certain sections of the standard input (stdin), and we specified delimiter as ",". And we only showing the first 8 fields/columns.  
-Try another pipe of commands:  
-`cat SraRunTable_workshop.csv | cut -d"," -f 1-8 | grep -i "LCMV" | wc -l`  
-Here, we are couting how many samples that were infected with LCMV (note, one row represents one sample)
+`cd /varidata/researchtemp/hpctmp/bbc_workshop_2025/day1B`             
 
-Lastly, we if you want to direct the standin into a new file, you can use direct `>`.  
+`cd RNA_seq_GSE123235/samplesheet`
+
+`cat SraRunTable_workshop.csv | cut -d"," -f 1-8 | head`
+
+
+The above command shows the first 10 rows of the meta file. Note, this file is comma delimited (ends with .csv), and we used `cut` to cut out certain sections of the standard input (stdin), and we specify delimiter as ",". We only showing the first 8 fields/columns.          
+
+
+
+
+Try another pipe of commands:  
+`cat SraRunTable_workshop.csv | cut -d"," -f 1-8 | grep -i "LCMV" | wc -l`      
+Here, we are counting how many samples were infected with LCMV (note, one row represents one sample).                    
+
+
+
+Lastly, if we want to direct the stdin into a new file, we can use direct `>`, then a file name.     
 `cat SRR8269907_1.fastq.gz SRR8269911_1.fastq.gz | gzip > combined_CD8_LCMV.fastq.gz`  
 Above pipe and direct combined two fastq files from two biological samples and zipped them into a new file `combined_CD8_LCMV.fastq.gz`.
 
+
+
 * * *
 
+
+
+***
 # stdin, stdout, and stderr
 
 These three are default data streams used by computer programs, especially in Unix-like systems. They are separate channels that a program uses to send information to the user or another program.  
@@ -375,3 +396,6 @@ How did  `mkdir -p` help to prevent error?
 
 
 Good coding habits takes a lots of practice. Do not afrait to make mistkaes and practice more! Happy coding! 
+
+***
+
