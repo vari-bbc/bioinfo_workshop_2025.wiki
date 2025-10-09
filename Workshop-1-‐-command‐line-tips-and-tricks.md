@@ -249,10 +249,10 @@ Your regex should consider all these situations.
 <br>
 
 
-# Wildcards, brace expansion
+# Wildcards
 
-Wildcards are special characters that represent one or more other characters in file and directory names.
-They’re most often used in commands like ls, cp, mv, rm, etc.  
+**Wildcards** are special characters that represent one or more other characters in file and directory names.
+They’re most often used in commands like `ls`, `cp`, `mv`, `rm`, etc.  
 
 Here are some most commonly used wildcards:
 
@@ -266,6 +266,7 @@ Here are some most commonly used wildcards:
 
 You can list all the files in raw_data that end with .fastq.gz: 
 
+`cd ~/bbc_workshop_2025/RNA_GSE123235/raw_data`
 `ls *.fastq.gz` 
 
 If you want to list both forward and reverse reads of SRR8269914:
@@ -275,15 +276,14 @@ If you want to list both forward and reverse reads of SRR8269914:
 <br>
 
 
-***
-
 # Symlinks
 
 A symlink (symbolic link) in Linux is a shortcut or reference that points to another file or directory.  
 
 You can link to a directory: 
 
-`cd ~/bbc_workshop_2025/day1B/RNA_GSE123235/`
+`cd ~/bbc_workshop_2025/day1B/RNA_GSE123235/`    
+
 `ln -s ../genomes/ genomes`
 
 Or a file:
@@ -296,26 +296,24 @@ You can remove symlink:
 
 `rm hg38.fa` 
 
-`rm genomes`  Note, not rm genomes/
+`rm genomes`  Note, not `rm genomes/`
 
 <br>
 
-***
 
 # xargs
 xargs executes commands from standard input — it takes output from one command (like a list of files) and passes it as arguments to another command. It’s super useful when a command doesn’t accept input through a pipe directly.
 
 Below, we list the meta sheets from ENA and SRA (note they have different file exrensions), and count number of lines in each file:
 
-`cd RNA_GSE123235/samplesheet`
+`cd samplesheet`
 
 `ls *.[ct]sv | xargs wc -l`
 
-*Note*: we used brace expasnion to match both .tsv and .csv files.
+*Note*: we used wildcards to match both .tsv and .csv files.
 
 <br>
 
-***
 
 # rsync
 `rsync`: **r**emote **sync**hronization. It is a powerful Linux command to copy and synchronize files or directories — locally or remotely — while transferring only the differences.
@@ -324,7 +322,7 @@ Below, we list the meta sheets from ENA and SRA (note they have different file e
 `rsync [options] source destination`           
 
 
-The most comonly used options are:
+The most commonly used options are:
 | Option | Meaning          | Description                                                                                                                    |
 | :----- | :--------------- | :----------------------------------------------------------------------------------------------------------------------------- |
 | `-a`   | **Archive mode** | Enables recursion and preserves symbolic links, permissions, timestamps, group, and ownership — essentially a full, safe copy. |
@@ -334,6 +332,7 @@ The most comonly used options are:
 Check the command we ran earlier: 
 
 `cd ~/bbc_workshop_2025/day1B`
+
 `rsync -ahv /varidata/researchtemp/hpctmp/bbc_workshop_2025/day1B/ .`
 
 Since you already have most of the files, if there are no changes in the source directory, nothing will be copied. 
@@ -357,12 +356,12 @@ Use ``/`` carefully at the end of **source** dir:
 
 <br>
 
-***
 
 # Editing files with awk
 `awk` is a text-processing tool that reads input line by line, splits each line into fields, and let you filter, transform, or summarize data easily — especially from tables, tsv, and csv files.
 
-syntax:
+***Syntax:***
+
 `awk 'pattern { action }' file
 
 $1, $2, $3 = first, second, third field  
@@ -373,17 +372,17 @@ $0 = whole line
 
 `cd ~/bbc_workshop_2025/day1B/RNA_GSE123235/samplesheet`
 
-`awk '{print $1, $2}' PRJEB34105.tsv  | head`
+`awk '{print $1, $2}' PRJEB34105.tsv | head`
 
 <br>
 
 `awk` can be super useful if we want to rearrange columns:
 
-`awk '{print $4, $2}' PRJEB34105.tsv  | head`
+`awk '{print $4, $2}' PRJEB34105.tsv | head`
 
 <br>
 
-Set a different field separater:   
+Set a different field separator:   
 
 `awk -F, '{print $1, $3}' SraRunTable_workshop.csv | head` 
 
@@ -446,7 +445,7 @@ fastq="$HOME/bbc_workshop_2025/day1B/RNA_GSE123235/raw_data/SRR8269959_1.fastq"
 grep "AA" ${fstq} > matched_AA.txt
 ``````
 
-Then go back to the terminal and type bash script.sh to see what happens.
+Then go back to the terminal and type `bash script.sh` to see what happens.
 
 Now, comment out the line set -u (by adding # at the beginning) and see how the script behaves.
 
@@ -455,12 +454,12 @@ Similarly, the other two Bash safety options stop the script when it encounters 
 
 <br>
 
-***
 
-# 	Excercise 3
+# Exercise 3
 Here we have two scripts, bad_script.sh and good_script.sh. 
 
 First look at bad_script and see if you can spot any mistake. Then repeat the above steps to copy the code in bad_script.sh into your `~/bbc_workshop_2025/day1B/scripts` folder and run it.  
+
 ```
 #!/bin/bash
 
@@ -472,12 +471,11 @@ cd ~/bbc_workshop_2025
 mkdir raw_data results
 
 ln -s /varidata/researchtemp/hpctmp/bbc_workshop_2025/day1B/RNA_GSE123235/raw_data/*.fastq raw_data/
-ln -s /varidata/research/projects/bbc/versioned_references/latest/data/hg38_gencode/indexes/bwa ref_genome
 
 # Oops — typo in variable name
 fastq1="$HOME/bbc_workshop_2025/raw_data/SRR8269959_1.fastq"
 fastq2="$HOME/bbc_workshop_2025/raw_data/SRR8269959_2.fastq"
-ref_genome="ref_genome/hg38_gencode"
+ref_genome="/varidata/research/projects/bbc/versioned_references/latest/data/hg38_gencode/indexes/bwa/hg38_gencode"
 
 # This will fail silently if the typo happens
 bwa mem ${ref_genome} ${fstq1} ${fastq2} > results/output.sam
@@ -513,7 +511,6 @@ fastq1="$HOME/bbc_workshop_2025/raw_data/SRR8269959_1.fastq"
 fastq2="$HOME/bbc_workshop_2025/raw_data/SRR8269959_2.fastq"
 
 ref_genome="/varidata/research/projects/bbc/versioned_references/latest/data/hg38_gencode/indexes/bwa/hg38_gencode"
-
 
 # Run BWA + Samtools (pipefail makes this safe)
 bwa mem "$ref_genome" "$fastq1" "$fastq2" | samtools view -bS - > results/output.bam
