@@ -229,7 +229,7 @@ Some common metacharacters:
 
 # Exercise 2
 
-Let's put what we've learned to use! Go to [regex101](https://regex101.com/) and create a regex that matches all the FASTQ file names below. Files from the European Nucleotide Archive (ENA) start with ERR; files from the Sequence Read Archive (SRA) start with SRR. The raw sequences can be found in RNA_seq_GSE123235/raw_data.   
+Let's put what we've learned to use! Go to [regex101](https://regex101.com/) and create a regex that matches all the FASTQ file names below. Files from the European Nucleotide Archive (ENA) start with ERR; files from the Sequence Read Archive (SRA) start with SRR. The raw sequences can be found in RNA_GSE123235/raw_data.   
 
 Pay attention to variations in file names: paired-end reads (1/2, r1/r2, R1/R2), single-end reads, compressed (.gz) or not, and extensions .fastq or .fq.
 
@@ -360,8 +360,7 @@ Use ``/`` carefully at the end of **source** dir:
 `awk` is a text-processing tool that reads input line by line, splits each line into fields, and let you filter, transform, or summarize data easily — especially from tables, tsv, and csv files.
 
 ***Syntax:***
-
-`awk 'pattern { action }' file
+`awk 'pattern { action }' file`
 
 $1, $2, $3 = first, second, third field  
 $0 = whole line
