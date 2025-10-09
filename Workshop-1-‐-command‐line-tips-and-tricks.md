@@ -113,7 +113,8 @@ Try following commands:
 `echo "$HOME"`  
 `echo '$HOME'`  
 What differences did you see?  
-Note, `$HOME` in Linux is a environment variable that stores the absolute path to the current user's home directory.
+Note, `$HOME` in Linux is a environment variable that stores the absolute path to the current user's home directory.    
+`echo` is a simple command that prints text or variables to the **stdout**.
 
 **Escaping** is how you tell the shell “treat this special character literally.”  
 Let’s look at the following examples:  
@@ -131,7 +132,6 @@ Use double quotes "..." when you want to allow variables or commands inside.
 <br>
 
 
-***
 # regex
 
 Regular expressions (regex) are one of the most powerful and widely used in Linux and modern programming. It's a broad topic, so we’ll focus on the basics here and demonstrate some common applications in bioinformatics.  
@@ -141,7 +141,7 @@ There are a few flavors of grep:
 
 - Basic Regular Expressions (BRE): Include basic metacharacters ^, $, ., [], and *.
 - Extended Regular Expressions (ERE): Adds support for additional metacharacters like  (), {}, ?, +, and |.
-- Perl compatible regular expression (PCRE): An advanced flavor that extends standard regex with powerful features such as \d, \w, lookaheads, lookbehinds, and non-greedy quantifiers
+- Perl compatible regular expression (PCRE): An advanced flavor that extends standard regex with powerful features such as \d, \w, lookaheads, lookbehinds, and non-greedy quantifiers.  
 
 In the examples below, we’ll use Extended Regular Expressions (ERE).
 
@@ -156,7 +156,7 @@ This counts how many lines begin with the `>` character — that is, the number 
 
 <br>
 
-***Quantifiers:*** specifies how many times the preceding character, group must occur:    
+***Quantifiers:*** specifies how many times the preceding character and group occur:    
 
 Some commonly used quantifiers: 
 | Quantifier | Meaning                   | Example  | Matches                   |
@@ -171,8 +171,9 @@ Some commonly used quantifiers:
 
 Let's use this to find poly A tails from genes:  
 
-`cd ../../genomes`
-`cat gencode.vM38.sub_transcripts.fa | grep -E "A{`5,}$"`   
+`cd ../../genomes` 
+
+`cat gencode.vM38.sub_transcripts.fa | grep -E "A{15,}$"`   
 
 Note, we are using the end anchor "\$" and find at least 15 As in the transcript sequences.
 
@@ -203,7 +204,7 @@ This will match accession numbers and project numbersm that contain three or mor
 
 <br>
 
-***Lastly, metacharacters***: Metacharacters are special symbols that have a specific meaning in search patterns. If you want to match them literally, you need to escape them with a backslash (\).
+***Lastly, metacharacters***: Metacharacters are special symbols that have a specific meaning in search patterns. If you want to match them literally, you need to escape them with a backslash `\`.
 
 Some common metacharacters:  
 | Metacharacter | Meaning                               | Example                                              |
@@ -247,7 +248,6 @@ Your regex should consider all these situations.
 
 <br>
 
-***
 
 # Wildcards, brace expansion
 
