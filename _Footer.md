@@ -1,1 +1,0 @@
-BBC_workshop 2025![Van Andel Institute](https://github.com/vari-bbc/bioinfo_workshop_2025/blob/9dcef9d7f3b6b141b5f14082381ab27948190776/vai-logo-l.png)
