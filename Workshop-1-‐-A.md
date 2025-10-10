@@ -9,20 +9,18 @@ VS Code is a feature-rich text editor that is available to all HPC users through
 
 <img width="954" height="915" alt="onDemand_screenshot_2" src="https://github.com/user-attachments/assets/0db37d01-1d28-4db7-9a76-2af80622a810" />
 
-
-3. Fill in the working directory with `/varidata/researchtemp/hpctmp/bbc_workshop_2025/`
-4. You can prioritize partitions for your session using commas between node types: `short,long,bigmem`
-5. Runtime of 1 hour
+3. You can prioritize partitions for your session using commas between node types: `short,long,bigmem`
+4. Runtime of 1 hour
 
 <img width="782" height="783" alt="VS_Code_session_options_screenshot_3" src="https://github.com/user-attachments/assets/d8e96466-e6d2-4fb9-9f75-09c84f81c6c0" />
 
-6. Click `Launch`
-7. Wait a moment for your session to begin and click "Connect" once it does
+5. Click `Launch`
+6. Wait a moment for your session to begin and click "Connect" once it does
 
 <img width="675" height="316" alt="VS_Code_newsession_Screenshot_3" src="https://github.com/user-attachments/assets/c546aeb6-e259-44d7-bcfd-945fa6e522d5" />
 
 
-8. You're in!
+7. You're in!
 
 <img width="953" height="916" alt="VS_Code_newsession_Screenshot_3" src="https://github.com/user-attachments/assets/38737fb9-36a5-4b1c-abc0-49257052fef2" />
 
