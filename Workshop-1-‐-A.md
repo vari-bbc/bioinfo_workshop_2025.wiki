@@ -6,17 +6,21 @@ VS Code is a feature-rich text editor that is available to all HPC users through
 
 1. To open a VS Code session for to [OnDemand](https://ondemand.vai.zone)
 2. Click on the VS Code box to open the session options menu 
-![OnDemand](onDemand_screenshot.png)
+<img width="1277" height="551" alt="onDemand_screenshot" src="https://github.com/user-attachments/assets/34d78fea-672b-47af-86d0-8b1f4c423fb4" />
+
 3. Fill in the working directory with `/varidata/researchtemp/hpctmp/bbc_workshop_2025/`
 4. You can prioritize partitions for your session using commas between node types: `short,long,bigmem`
 5. Runtime of 1 hour
-6. Click `Launch`
-![OnDemand_Launch](VS_Code_session_options_screenshot_3.png)
 
+<img width="782" height="783" alt="VS_Code_session_options_screenshot_3" src="https://github.com/user-attachments/assets/d8e96466-e6d2-4fb9-9f75-09c84f81c6c0" />
+
+6. Click `Launch`
 7. Wait a moment for your session to begin and connect once it does
-![Ondemand_ISL](Interactive_Sessions_List_VS_Code_screenshot.png) 
+<img width="934" height="325" alt="Interactive_Sessions_List_VS_Code_screenshot" src="https://github.com/user-attachments/assets/8fd52240-363e-474a-bf7c-ebfe35bc8ec3" />
+
 8. You're in!
-![VS_Code_Session](VS_Code_newsession_screenshot.png)
+
+<img width="2252" height="1178" alt="VS_Code_newsession_Screenshot_2" src="https://github.com/user-attachments/assets/68c8c6a6-56b7-4019-af0f-40275fa77c00" />
 
 ### Open the terminal in VS Code
 VS Code has an integrated terminal you can use to access the HPC. Open it from the menu button found at the top left to the left of `EXPLORER`. 
