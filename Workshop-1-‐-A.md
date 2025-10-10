@@ -52,21 +52,21 @@ Firstly, we need to give `find` a directory to begin searching:
 
 > find /varidata/researchtmp/hpctmp
 
+We can use the `-maxdepth` argument to speed up our search and clean up our output. `-maxdepth` limits how far into the given directory `find` will search: 
+
+> find /varidata/researchtemp/hpctmp -maxdepth 3 
+
 Next, we know we're looking for a directory, so we will limit our search results to directories with the `-type` argument: 
 
-> find /varidata/researchtemp/hpctmp -type d  # use `-type f` to scan for files, not directories
+> find /varidata/researchtemp/hpctmp -maxdepth 3 -type d  
 
-It contains `day1A`, so we use `-name` to tell the program the results should contain "day1A":
+It contains "day1A", so we use `-name` to tell the program the results should contain "day1A":
 
-> find /varidata/researchtemp/hpctmp -type d -name "day1A"
+> find /varidata/researchtemp/hpctmp -maxdepth 3 -type d -name "day1A"
 
-We can use the `-maxdepth` argument to speed up our search and clean up our output. `-maxdepth` limits how far into a given directory `find` will search: 
+We know we'll have access to the directory we're searching for, so we can ignore directories for which you have no permissions. `2> /dev/null` removes permission errors from output: 
 
-> find /varidata/researchtemp/hpctmp -type d -name "day1A" -maxdepth 3
-
-We know we'll have access to the directory we're searching for, so we can ignore directories without permissions. `2> /dev/null` removes permission errors from output: 
-
-> find /varidata/researchtemp/hpctmp -type d -name "day1A" -maxdepth 3 2> /dev/null
+> find /varidata/researchtemp/hpctmp -maxdepth 3 -type d -name "day1A" 2> /dev/null
 
 Once you've found it, navigate to it in your terminal AND in your explorer: 
     File > Open Folder 
@@ -92,7 +92,7 @@ Firstly, we need some data to work on. Let's build some symlinks of fastq files 
 
 Now, we'll load two modules: parallel and fastqc
 
-> module load bbc2/parallel bbc2/fastqc 
+> module load bbc2/parallel/parallel-20240922 bbc2/fastqc/fastqc-0.12.1 
 
 Let's run fastqc on the fastq files without using parallel (we can use `time` to measure how fast it goes): 
 
