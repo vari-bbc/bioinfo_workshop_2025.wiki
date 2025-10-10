@@ -17,12 +17,15 @@ VS Code is a feature-rich text editor that is available to all HPC users through
 <img width="782" height="783" alt="VS_Code_session_options_screenshot_3" src="https://github.com/user-attachments/assets/d8e96466-e6d2-4fb9-9f75-09c84f81c6c0" />
 
 6. Click `Launch`
-7. Wait a moment for your session to begin and connect once it does
-<img width="934" height="325" alt="Interactive_Sessions_List_VS_Code_screenshot" src="https://github.com/user-attachments/assets/8fd52240-363e-474a-bf7c-ebfe35bc8ec3" />
+7. Wait a moment for your session to begin and click "Connect" once it does
+
+<img width="675" height="316" alt="VS_Code_newsession_Screenshot_3" src="https://github.com/user-attachments/assets/c546aeb6-e259-44d7-bcfd-945fa6e522d5" />
+
 
 8. You're in!
 
-<img width="2252" height="1178" alt="VS_Code_newsession_Screenshot_2" src="https://github.com/user-attachments/assets/68c8c6a6-56b7-4019-af0f-40275fa77c00" />
+<img width="953" height="916" alt="VS_Code_newsession_Screenshot_3" src="https://github.com/user-attachments/assets/38737fb9-36a5-4b1c-abc0-49257052fef2" />
+
 
 ### Open the terminal in VS Code
 VS Code has an integrated terminal you can use to access the HPC. Open it from the menu button found at the top left to the left of `EXPLORER`. 
@@ -37,7 +40,7 @@ Press "ctrl" + "shift" + "`"
 
 Bash's `find` tool is a great resource for searching through files and directories if you're not sure where they are, but you know some information about them. 
 
-We need to find the directory where we can build our own workspace for the workshop. Heres what we know about the directory:
+We need to find the directory where we can build our own workspace for the workshop. Here's what we know about the directory:
 
 1) We're looking for a directory
 2) The directory is somewhere in `/varidata/researchtemp/hpctmp/`
@@ -48,7 +51,6 @@ We need to find the directory where we can build our own workspace for the works
 Using these pieces of information, you can use `find` to search for our target directory.
 
 Firstly, we need to give `find` a directory to begin searching:
-<img width="782" height="783" alt="VS_Code_session_options_screenshot_3" src="https://github.com/user-attachments/assets/564da853-21ff-4416-8534-b6da5848d897" />
 
 > find /varidata/researchtmp/hpctmp
 
