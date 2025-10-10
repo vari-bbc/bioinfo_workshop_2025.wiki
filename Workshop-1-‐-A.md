@@ -11,7 +11,15 @@ VS Code is a feature-rich text editor that is available to all HPC users through
 4. You can prioritize partitions for your session using commas between node types: `short,long,bigmem`
 5. Runtime of 1 hour
 6. Click `Launch`
-![OnDemand_Launch](VS_Code_session_options_screenshot.png) #Change this to the home directory
+![OnDemand_Launch](VS_Code_session_options_screenshot_2
+<img width="934" height="325" alt="Interactive_Sessions_List_VS_Code_screenshot" src="https://github.com/user-attachments/assets/b3ad46f6-53ad-4258-a6b7-5770b7d23214" />
+<img width="1277" height="551" alt="onDemand_screenshot" src="https://github.com/user-attachments/assets/d92775aa-0e19-44b2-a73d-a0e95ba1fb4d" />
+<img width="1586" height="463" alt="post_tmux_session" src="https://github.com/user-attachments/assets/7b09622e-895a-4e85-ad45-83ceb43d0738" />
+<img width="1582" height="461" alt="pre_tmux_session" src="https://github.com/user-attachments/assets/13137b67-6644-4bec-b45c-416dd86c0e82" />
+<img width="1914" height="915" alt="VS_Code_newsession_screenshot" src="https://github.com/user-attachments/assets/8511287d-ae37-4cb9-bc94-01b05bb9f54a" />
+<img width="2252" height="1178" alt="VS_Code_newsession_Screenshot_2" src="https://github.com/user-attachments/assets/69d8c8b0-a242-4a36-8585-aa9464bd8473" />
+<img width="1243" height="765" alt="VS_Code_session_options_screenshot_2" src="https://github.com/user-attachments/assets/eade58e7-702f-4138-847f-097ee8d3ed60" />
+.png) #Change this to the home directory
 7. Wait a moment for your session to begin and connect once it does
 ![Ondemand_ISL](Interactive_Sessions_List_VS_Code_screenshot.png) 
 8. You're in!
