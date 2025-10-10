@@ -105,13 +105,33 @@ To run this with parallel, first we must call parallel:
 
 > parallel
 
+For the first test, we'll use the `--dryrun` tag to see what commands `parallel` will execute before running them: 
+
+> parallel --dryrun
+
 Next, we tell parallel what tool we want to parallelize: 
 
-> parallel fastqc
+> parallel --dryrun fastqc
 
-We can feed the same list as we did before: `*.fastq.gz`, but we need to inform parallel that we're giving it split input using `:::`: 
+We can feed the same list as we did before: `*.fastq.gz`, but we need to inform parallel that we're giving it split input using `:::` 
 
->$ parallel fastqc ::: *.fastq.gz  # This goes much faster
+> parallel --dryrun fastqc ::: *.fastq.gz 
+
+    fastqc SRR8269910_1.fastq.gz
+    fastqc SRR8269910_2.fastq.gz
+    fastqc SRR8269911_1.fastq.gz
+    fastqc SRR8269911_2.fastq.gz
+    fastqc SRR8269912_1.fastq.gz
+    fastqc SRR8269912_2.fastq.gz
+    fastqc SRR8269913_1.fastq.gz
+    fastqc SRR8269913_2.fastq.gz
+    ....
+
+Once you've confirmed the commands will run correctly, we can remove `--dryrun` and run `parallel` for real:
+
+> parallel fastqc ::: *.fastq.gz  # This goes much faster
+
+We can also add the time command to compare to running it with straight fastqc: 
 
     $ time parallel fastqc ::: *.fastq.gz  # To see how fast it goes
     real    0m13.585s  # Half the time                                                                            │
@@ -157,18 +177,11 @@ Let's start a new tmux session.
 
 > tmux new -s new_session
 
-This should bring you to a fresh terminal window with a green line along the bottom. 
-![pre_tmux_session](pre_tmux_session.png)
-![post_tmux_session](post_tmux_session.png)
-
-You've opened a `tmux` session and can now interact with it once after using "ctrl" + "b":
+This should bring you to a fresh terminal window with a green line along the bottom. You've opened a `tmux` session and can now interact with it once after using "ctrl" + "b":
 
     `"`	 # Split pane horizontally
     `%`	 # Split pane vertically
     `o`	 # Switch between panes
-    `c`	 # Create new window
-    `n`  # Next window
-    `p`  # Previous window
     `x`	 # Kill current window
     `&`	 # Close current window and exit session (saves other active windows)
 
