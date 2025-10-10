@@ -82,7 +82,7 @@ Once you've made it to your target directory, make yourself a new directory and 
 
 Now we can do some bioinformatics projects. 
 
-### Using GNU parallel: 
+### Using GNU parallel 
 
 Parallelization is a very powerful computation technique you can use to split processes into threads so your processors can spread the computation across multiple cores to finish them faster. A lot of bioinformatics tools have an option called "threads" that tells the code to split your process up and to finish it faster. Even using tools with built-in parallelization, they may take a while to run, and you may have multiple jobs you need to run. The `parallel` tool allows you to run those multi-core jobs concurrently. 
 
@@ -202,7 +202,7 @@ When you've made too many sessions and you don't need any of them use this:
 
 > tmux kill-server      # Kills all tmux sessions
 
-### Using Rscript: 
+### Using Rscript 
 
 We're using R, so we'll need to load an R module:
 
