@@ -229,9 +229,9 @@ Some common metacharacters:
 
 # Exercise 2
 
-Let's put what we've learned to use! Go to [regex101](https://regex101.com/) and create a regex that matches all the FASTQ file names below. Files from the European Nucleotide Archive (ENA) start with ERR; files from the Sequence Read Archive (SRA) start with SRR. The raw sequences can be found in RNA_GSE123235/raw_data.   
+Let's put what we've learned to use! Go to [regex101](https://regex101.com/) and create a regex that matches all the FASTQ file names below **except the last one**. Files from the European Nucleotide Archive (ENA) start with ERR; files from the Sequence Read Archive (SRA) start with SRR. The raw sequences can be found in RNA_GSE123235/raw_data.   
 
-Pay attention to variations in file names: paired-end reads (1/2, r1/r2, R1/R2), single-end reads, compressed (.gz) or not, and extensions .fastq or .fq.
+Pay attention to variations in file names: paired-end reads (1/2, r1/r2, R1/R2), single-end reads, compressed (.gz) or not, and extensions.
 
 
 ```
@@ -243,7 +243,6 @@ ERR13925021.fastq.gz
 ERR13925023.fq.gz
 SRR8269959_1.fastq
 ``````
-Your regex should consider all these situations. 
 
 <br>
 
@@ -416,7 +415,8 @@ At some point, you’ll want to write code using a Bash script — a simple text
 
 When you execute multiple commands in a script, you need some guardrails to make it safer and more reliable — for example:
 
-`set -euo pipefail`
+`set -euo pipefail` 
+⚠️ **Warning:** Do not put "set -euo pipefail" in Terminal!**
 - -e: stop on error
 - -u: stop on unset variable
 - -o pipefail: catch pipeline errors
@@ -435,9 +435,9 @@ Now, you should be able to see script.sh in "file exploer" on the left hand side
 
 Drag script.sh to the editing area. 
 
-Copy the following lines into first_bash.sh:
+Copy the following lines into first_bash.sh: 
 ```
-#!/bin/bash
+#!/bin/bash 
 set -u
 fastq="$HOME/bbc_workshop_2025/day1B/RNA_GSE123235/raw_data/SRR8269959_1.fastq"
 grep "AA" ${fstq} > matched_AA.txt
@@ -536,6 +536,6 @@ If you are happy with the workshop materials, and no long need them, you can del
 
 
 
-### Good coding habits take a lot of practice. Don’t be afraid to make mistakes — and keep practicing! Happy coding!
+**Good coding habits take a lot of practice. Don’t be afraid to make mistakes — and keep practicing! Happy coding!**
 
 
