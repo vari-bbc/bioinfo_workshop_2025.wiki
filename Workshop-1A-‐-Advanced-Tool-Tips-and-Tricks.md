@@ -1,4 +1,4 @@
-# 2025 BBC Workshop Session 1 - Advanced Tips and Tricks
+# 2025 BBC Workshop Session 1A - Advanced Tool Tips and Tricks
 
 ### VSCode
 
