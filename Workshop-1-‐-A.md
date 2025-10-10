@@ -6,7 +6,8 @@ VS Code is a feature-rich text editor that is available to all HPC users through
 
 1. To open a VS Code session for to [OnDemand](https://ondemand.vai.zone)
 2. Click on the VS Code box to open the session options menu 
-<img width="1277" height="551" alt="onDemand_screenshot" src="https://github.com/user-attachments/assets/34d78fea-672b-47af-86d0-8b1f4c423fb4" />
+
+<img width="2252" height="1178" alt="VS_Code_newsession_Screenshot_2" src="https://github.com/user-attachments/assets/5c774688-2ab8-4076-9d0b-30961c86411f" />
 
 3. Fill in the working directory with `/varidata/researchtemp/hpctmp/bbc_workshop_2025/`
 4. You can prioritize partitions for your session using commas between node types: `short,long,bigmem`
