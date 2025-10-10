@@ -41,9 +41,9 @@ Bash's `find` tool is a great resource for searching through files and directori
 We need to find the directory where we can build our own workspace for the workshop. Here's what we know about the directory:
 
 1) We're looking for a directory
-2) The directory is somewhere in `/varidata/researchtemp/hpctmp/`
-3) It contains a sub-directory called `day1A`
-4) It's not buried very deep in beyond `/varidata/researchtemp/hpctmp/`
+2) It's not buried very deep in beyond `/varidata/researchtemp/hpctmp/`
+3) The directory is somewhere in `/varidata/researchtemp/hpctmp/`
+4) It contains a sub-directory called `day1A`
 5) You'll have access to it (permissions)
 
 Using these pieces of information, you can use `find` to search for our target directory.
@@ -68,13 +68,13 @@ We know we'll have access to the directory we're searching for, so we can ignore
 
 > find /varidata/researchtemp/hpctmp -maxdepth 3 -type d -name "day1A" 2> /dev/null
 
-Once you've found it, navigate to it in your terminal AND in your explorer: 
+Once you've found it, navigate to it in your explorer: 
     File > Open Folder 
     OR
     Press "ctrl" + "k", then "ctrl" + "o"
     Then copy/paste the path you've found
 
-This should bring up a list of files in the `EXPLORER` tab on the left of your screen.
+This will restart your session and bring up a list of files in the `EXPLORER` tab on the left of your screen.
 
 Once you've made it to your target directory, make yourself a new directory and `cd` into it: 
 > mkdir robert.fillinger
@@ -84,7 +84,7 @@ Now we can do some bioinformatics projects.
 
 ### Using GNU parallel: 
 
-Parallelization is a very powerful computation technique you can use to split processes into threads so your processors can spread the computation across multiple cores to finish them faster. A lot of bioinformatics tools have an option called "threads" that tells the code to split your process up and to finish it faster. Even using tools with built in parallelization, they may take a while to run and you may have multiple jobs you need to run. The `parallel` tool allows you to run those multi-core jobs concurrently. 
+Parallelization is a very powerful computation technique you can use to split processes into threads so your processors can spread the computation across multiple cores to finish them faster. A lot of bioinformatics tools have an option called "threads" that tells the code to split your process up and to finish it faster. Even using tools with built-in parallelization, they may take a while to run, and you may have multiple jobs you need to run. The `parallel` tool allows you to run those multi-core jobs concurrently. 
 
 Firstly, we need some data to work on. Let's build some symlinks of fastq files found in `../day1B/RNA_GSE123235/raw_data/`
 
@@ -94,14 +94,14 @@ Now, we'll load two modules: parallel and fastqc
 
 > module load bbc2/parallel/parallel-20240922 bbc2/fastqc/fastqc-0.12.1 
 
-Let's run fastqc on the fastq files without using parallel (we can use `time` to measure how fast it goes): 
+Let's run fastqc on the fastq files without using `parallel` (we can use `time` to measure how fast it goes): 
 
     $ time fastqc *.fastq.gz  # This takes about 30 seconds to run
     real    0m25.311s  # Real time                                                                         │
-    user    0m24.606s  # CPU time                                                                                     │
+    user    0m24.606s  # CPU time                                                                          │
     sys     0m1.030s   # Time used by the system (not important)
 
-To run this with parallel, first we must call parallel: 
+To run this in parallel, first we must call `parallel`: 
 
 > parallel
 
@@ -109,14 +109,13 @@ For the first test, we'll use the `--dryrun` tag to see what commands `parallel`
 
 > parallel --dryrun
 
-Next, we tell parallel what tool we want to parallelize: 
+Next, we tell `parallel` what tool we want to parallelize: 
 
 > parallel --dryrun fastqc
 
 We can feed the same list as we did before: `*.fastq.gz`, but we need to inform parallel that we're giving it split input using `:::` 
 
-> parallel --dryrun fastqc ::: *.fastq.gz 
-
+    $ parallel --dryrun fastqc ::: *.fastq.gz 
     fastqc SRR8269910_1.fastq.gz
     fastqc SRR8269910_2.fastq.gz
     fastqc SRR8269911_1.fastq.gz
@@ -131,33 +130,33 @@ Once you've confirmed the commands will run correctly, we can remove `--dryrun` 
 
 > parallel fastqc ::: *.fastq.gz  # This goes much faster
 
-We can also add the time command to compare to running it with straight fastqc: 
+We can also add the time command to compare it against fastqc without `parallel`: 
 
     $ time parallel fastqc ::: *.fastq.gz  # To see how fast it goes
     real    0m13.585s  # Half the time                                                                            │
-    user    1m55.001s  # ~4x the amount of CPU time                                                                      │
+    user    1m55.001s  # ~4x the amount of CPU time                                                               │
     sys     0m10.868s
 
 Parallel can be fed a list of input using a file: 
 
 > ls *.fastq.gz > input.txt
 
-Instead of using 3 hyphens `:::`, we use four `::::` to tell parallel the information is listed in a file. 
+Instead of using 3 hyphens `:::`, we use four hyphens `::::` to indicate that the information is listed in a file. 
 
 > parallel fastqc :::: input.txt
 
     $ time parallel fastqc :::: input.txt  
-    real    0m13.437s  # No real difference in time                                                                            │
-    user    1m51.516s  # Still about ~4x the amount of CPU time                                                                      │
+    real    0m13.437s  # No real difference in time                                                         │
+    user    1m51.516s  # Still about ~4x the amount of CPU time              
     sys     0m10.765s
 
-`parallel` can be used with most tools, but keep in mind that it multiplies the load on your available resources. Without restrictions, `parallel` will use *all* the cores available to it. You can ust the `-j` tag with parallel to restrict the number of threads running simultaneously. 
+`parallel` can be used with most tools, but keep in mind that it multiplies the load on your available resources. Without restrictions, `parallel` will use *all* the cores available to it. You can use the `-j` tag in parallel to restrict the number of cores `parallel` uses simultaneously. 
 
-> parallel -j 2 fastqc :::: input.txt #will only run two jobs at a time
+> parallel -j 2 fastqc :::: input.txt #will only run on two cores at a time
 
     $ time parallel -j 2 fastqc :::: input.txt
-    real    0m27.268s  # No real time benefit when just running 2 threads                                                                                    │
-    user    1m27.412s  # Still using much more computer resources                                                                                     │
+    real    0m27.268s  # No real time benefit when just running 2 cores                                                                                   │
+    user    1m27.412s  # Still using more computer resources than a non-parallel run                                                                                    │
     sys     0m7.194s
 
 > parallel -j 4 fastqc :::: input.txt
@@ -167,11 +166,11 @@ Instead of using 3 hyphens `:::`, we use four `::::` to tell parallel the inform
     user    1m29.855s  # And we don't use as many resources                                       │
     sys     0m7.390s
 
-Core availability on the HPC is ultimately restricted by the node and how many cores requested on the session start page. The same restrictions apply to the RAM available. Basically, if you want to maximize speed by running `parallel`, you'll need to maximize your available cores and RAM. 
+Core availability on the HPC is ultimately restricted by the node and the number of cores requested on the session start page. The same restrictions apply to the RAM available. Basically, if you want to maximize speed by running `parallel`, you'll need to maximize your available cores and RAM. 
 
 ### Using tmux
 
-`tmux` is short for Terminal Multiplexer and is used to run concurrent terminal sessions *within* a single session. It's a way to "parellelize" your terminal sessions as well as organize jobs and run them in the background even after you log off the HPC. You can even run `tmux` in VS Code's terminal.
+`tmux` is short for Terminal Multiplexer and is used to run concurrent terminal sessions *within* a single session. It's a way to "parallelize" your terminal sessions as well as organize jobs and run them in the background even after you log off the HPC. You can even run `tmux` in VS Code's terminal.
 
 Let's start a new tmux session. 
 
@@ -198,13 +197,12 @@ If you log out of your terminal or exit `tmux` you can log back in and find your
 
 When you've made too many sessions and you don't need any of them use this: 
 
-> tmux kill-session -a  # Kills all session except for the one you're currently in
+> tmux kill-session -a  # Kills all sessions except for the one you're currently in
 > tmux kill-server      # Kills all tmux sessions
-
 
 ### Using Rscript: 
 
-We're using R, so we'll need to load in an R library:
+We're using R, so we'll need to load an R module:
 
 > module load bbc2/R/R-4.5.0
 
