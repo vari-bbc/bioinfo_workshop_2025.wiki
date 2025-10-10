@@ -527,15 +527,6 @@ How did  `mkdir -p` help to prevent error?
 <br>
 
 
-# House cleaning
-
-If you are happy with the workshop materials, and no long need them, you can delete the working dir:
-
-`cd ~`
-`rm -rf ~/bbc_workshop_2025/day1B`
-
-
-
 **Good coding habits take a lot of practice. Don’t be afraid to make mistakes — and keep practicing! Happy coding!**
 
 
