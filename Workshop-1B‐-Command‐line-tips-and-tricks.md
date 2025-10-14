@@ -56,7 +56,7 @@ Lastly, if we want to redirect the standard output (**stdout**) into a new file,
 
 `cd ../raw_data`
 
-`cat SRR8269907_1.fq.gz SRR8269911_1.fastq.gz | gzip > combined_CD8_LCMV.fastq.gz`    
+`cat SRR8269907_1.fq.gz SRR8269911_1.fastq.gz > combined_CD8_LCMV.fastq.gz`    
 
 
 The above pipeline of commands combines two FASTQ files from two biological samples and compresses them into a new file, `combined_CD8_LCMV.fastq.gz`.
@@ -264,7 +264,8 @@ Here are some most commonly used wildcards:
 
 You can list all the files in raw_data that end with .fastq.gz: 
 
-`cd ~/bbc_workshop_2025/RNA_GSE123235/raw_data`
+`cd ~/bbc_workshop_2025/day1B/RNA_GSE123235/raw_data`
+
 `ls *.fastq.gz` 
 
 If you want to list both forward and reverse reads of SRR8269914:
@@ -416,7 +417,7 @@ At some point, you’ll want to write code using a Bash script — a simple text
 When you execute multiple commands in a script, you need some guardrails to make it safer and more reliable — for example:
 
 `set -euo pipefail` 
-⚠️ **Warning:** Do not put "set -euo pipefail" in Terminal!**
+⚠️ **Warning: Do not put "set -euo pipefail" in Terminal!**
 - -e: stop on error
 - -u: stop on unset variable
 - -o pipefail: catch pipeline errors
@@ -519,9 +520,9 @@ echo "Alignment finished"
 
 Questions:
 
-How did tag `f` in `ln -s` help to prevent error?  
+1. How did tag `f` in `ln -s` help to prevent error?  
 
-How did  `mkdir -p` help to prevent error? 
+2. How did  `mkdir -p` help to prevent error? 
 
 
 <br>
