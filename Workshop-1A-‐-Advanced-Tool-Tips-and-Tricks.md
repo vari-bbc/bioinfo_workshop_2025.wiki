@@ -12,7 +12,7 @@ VS Code is a feature-rich text editor that is available to all HPC users through
 3. You can prioritize partitions for your session using commas between node types: `short,long,bigmem`
 4. Runtime of 2 hours
 
-<img width="677" height="781" alt="VS_Code_newsession_Screenshot_4" src="https://github.com/user-attachments/assets/e5031db5-1ca7-4aea-a9ef-0b8c340f5c74" />
+<img width="679" height="791" alt="VS_Code_newsession_Screenshot_5" src="https://github.com/user-attachments/assets/da2b036d-1d47-457b-86a6-66378beb0cfc" />
 
 5. Click `Launch`
 6. Wait a moment for your session to begin and click "Connect to VS Code" once it does
