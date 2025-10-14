@@ -242,6 +242,7 @@ Conveniently, you can write R code directly in your terminal without `;` by not 
     [1] 11
 
 We can view and manipulate files:
+
     $ ls *.fastq.gz > fq_list.txt 
     $ Rscript -e 'read.csv("fq_list.txt", header = FALSE)
     > df$V2 = rep("fastq_file", nrow(df))
