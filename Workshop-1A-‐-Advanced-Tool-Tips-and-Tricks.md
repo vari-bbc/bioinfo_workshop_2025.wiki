@@ -264,3 +264,21 @@ Use the `touch` command to generate a file:
 
 > touch bash_script.sh
 
+You can open your bash script in VS Code to edit it. One of the more useful commands is the `echo` command, which is bash's "print" function. 
+
+    echo "Hello world"  # add this to your file
+
+You can run your bash script with the `sh` command: 
+
+    $ sh bash_script.sh
+    Hello world
+
+You can define and call variables in your script: 
+
+    x="Hello"  # Be careful to NOT use spaces when defining variables while writing in bash
+    y="world"
+    echo $x $y
+
+
+
+
