@@ -341,4 +341,4 @@ Save *all* output from your bash script with the `>` and `2>&1` operator:
     $ cat output.txt
     ....
  
-
+Hopefully, this is useful! 
