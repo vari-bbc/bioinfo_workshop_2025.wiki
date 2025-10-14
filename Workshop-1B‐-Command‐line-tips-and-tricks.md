@@ -200,7 +200,7 @@ Note, we also used quantifiers.
 Combine character classes with quantifiers to match more complex patterns:    
 `cd ../samplesheet`     
 `cat SraRunTable_workshop.csv | grep -E "[A-Z]{3,}[0-9]+"`  
-This will match accession numbers and project numbersm that contain three or more uppercase letters followed by one or more digits.
+This will match accession numbers and project numbers that contain three or more uppercase letters followed by one or more digits.
 
 <br>
 
