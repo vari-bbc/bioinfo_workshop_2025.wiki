@@ -38,9 +38,8 @@ We need to find the directory where we can build our own workspace for the works
 
 1) We're looking for a directory
 2) It's not buried very deep in beyond `/varidata/researchtemp/hpctmp/`
-3) The directory is somewhere in `/varidata/researchtemp/hpctmp/`
-4) It contains a sub-directory called `day1A`
-5) You'll have access to it (permissions)
+3) It contains a sub-directory called `day1A`
+4) You'll have access to it (permissions)
 
 Using these pieces of information, you can use `find` to search for our target directory.
 
