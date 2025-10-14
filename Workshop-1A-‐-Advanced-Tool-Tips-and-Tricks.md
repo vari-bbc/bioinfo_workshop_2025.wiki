@@ -15,7 +15,7 @@ VS Code is a feature-rich text editor that is available to all HPC users through
 <img width="677" height="781" alt="VS_Code_newsession_Screenshot_4" src="https://github.com/user-attachments/assets/e5031db5-1ca7-4aea-a9ef-0b8c340f5c74" />
 
 5. Click `Launch`
-6. Wait a moment for your session to begin and click "Connect" once it does
+6. Wait a moment for your session to begin and click "Connect to VS Code" once it does
 
 <img width="675" height="316" alt="VS_Code_newsession_Screenshot_3" src="https://github.com/user-attachments/assets/c546aeb6-e259-44d7-bcfd-945fa6e522d5" />
 
