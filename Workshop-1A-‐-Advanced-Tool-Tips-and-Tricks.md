@@ -45,7 +45,7 @@ Using these pieces of information, you can use `find` to search for our target d
 
 Firstly, we need to give `find` a directory to begin searching:
 
-> find /varidata/researchtmp/hpctmp
+`find /varidata/researchtmp/hpctmp`
 
 We can use the `-maxdepth` argument to speed up our search and clean up our output. `-maxdepth` limits how far into the given directory `find` will search: 
 
