@@ -72,8 +72,9 @@ Once you've found it, navigate to it in your VS Code session:
 This will restart your session and bring up a list of files in the `EXPLORER` tab on the left of your screen.
 
 Once you've made it to your target directory, make yourself a new directory and `cd` into it: 
-> mkdir robert.fillinger
-> cd robert.fillinger
+
+    mkdir robert.fillinger
+    cd robert.fillinger
 
 Now we can do some bioinformatics projects. 
 
