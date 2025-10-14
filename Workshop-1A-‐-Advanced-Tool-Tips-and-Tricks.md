@@ -281,6 +281,16 @@ You can define and call variables in your script:
     y="world"
     echo $x $y
 
+Command line arguments can be passed directly to bash scripts. Add the following line to your bash script
+    
+    echo $1 $2
+
+Now execute your bash script and add two arguments to the end of the command: 
+
+    $ sh bash_script.sh Hi there
+    Hi there
+    
+
 
 
 
