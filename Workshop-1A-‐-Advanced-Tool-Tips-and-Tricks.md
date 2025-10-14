@@ -326,7 +326,7 @@ Save output from your bash script with the `>` operator:
     $ sh bash_script.sh > output.txt
     .... 
 
-View your putout with the `cat` command: 
+View your output with the `cat` command: 
 
     $ cat output.txt
     fastqc SRR8269910_1.fastq.gz
