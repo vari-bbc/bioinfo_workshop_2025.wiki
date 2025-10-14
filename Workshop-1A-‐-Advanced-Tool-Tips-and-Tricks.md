@@ -51,7 +51,7 @@ We can use the `-maxdepth` argument to speed up our search and clean up our outp
 
 > find /varidata/researchtemp/hpctmp -maxdepth 3 
 
-Next, we know we're looking for a directory, so we will limit our search results to directories with the `-type` argument: 
+Next, we know we're looking for a directory, so we will limit our search results to directories with the `-type d` argument (`-type f` would be used to locate a file): 
 
 > find /varidata/researchtemp/hpctmp -maxdepth 3 -type d  
 
@@ -63,7 +63,7 @@ We know we'll have access to the directory we're searching for, so we can ignore
 
 > find /varidata/researchtemp/hpctmp -maxdepth 3 -type d -name "day1A" 2> /dev/null
 
-Once you've found it, navigate to it in your explorer: 
+Once you've found it, navigate to it in your VS Code session: 
     File > Open Folder 
     OR
     Press "ctrl" + "k", then "ctrl" + "o"
@@ -79,7 +79,7 @@ Now we can do some bioinformatics projects.
 
 ### GNU parallel 
 
-Parallelization is a very powerful computation technique you can use to split processes into threads so your processors can spread the computation across multiple cores to finish them faster. A lot of bioinformatics tools have an option called "threads" that tells the code to split your process up and to finish it faster. Even using tools with built-in parallelization, they may take a while to run, and you may have multiple jobs you need to run. The `parallel` tool allows you to run those multi-core jobs concurrently. 
+Parallelization is a very powerful computation technique you can use to split processes into threads so your processors can spread the computation across multiple cores to finish them faster. A lot of bioinformatics tools have an option called "threads" that does this for you. Even tools with built-in parallelization may take a while to run, and you may have multiple jobs you need to run. The `parallel` tool allows you to run those multi-core jobs concurrently. 
 
 Firstly, we need some data to work on. Let's build some symlinks of fastq files found in `../day1B/RNA_GSE123235/raw_data/`
 
@@ -185,7 +185,7 @@ We can also create new sessions inside a tmux session:
 
 Use "ctrl" + "b" then "d" to "detach" or exit from the `tmux` session, though it does not close any processes
 
-If you log out of your terminal or exit `tmux` you can log back in and find your old session using
+If you log out of your terminal or exit `tmux`, you can log back in and find your old session using
 
 > tmux ls               # To see your old sessions
 
@@ -257,4 +257,10 @@ Pass arguments from outside the command line into your Rscript expression
 The biggest thing to take away from this is that `Rscript -e` is best used for small tasks you don't need to save. 
 
 ### Bash scripts
+
+Bash scripts are executable files that can run your command-line code. These are incredibly useful for saving and replicating commands you've used as well as automating those commands.
+
+Use the `touch` command to generate a file: 
+
+> touch bash_script.sh
 
