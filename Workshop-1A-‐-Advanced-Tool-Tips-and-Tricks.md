@@ -197,15 +197,17 @@ When you've made too many sessions and you don't need any of them use this:
 
 > tmux kill-server      # Kills all tmux sessions
 
-### Rscript 
+### Rscript -e
 
 We're using R, so we'll need to load an R module:
 
 > module load bbc2/R/R-4.5.0
 
-Rscript is most commonly used to run `.R` files, but it can be used to run small tasks in the command line without having to run a file using the `-e` tag
+Rscript is most commonly used to run `.R` files, but it can be used to run small tasks in the command line without having to run a file using the `-e` tag. 
 
-It can be used as a calculator
+> Rscript -e 
+
+It can be used as a calculator:
 
     $ Rscript -e '5+6'  # Addition
     [1] 11
@@ -222,7 +224,7 @@ It can be used as a calculator
     $ Rscript -e '5%%2'  # Modulus (shows only the remainder from a division calculation)
     [1] 2
 
-String commands together with `;` to get multiple results: 
+String lines of R code together with `;` to get multiple results: 
 
     $ Rscript -e '5+6; 5-6; 5*6; 5/6; 5^2; log(5,2); 5%%2'
     [1] 11
@@ -260,7 +262,7 @@ The biggest thing to take away from this is that `Rscript -e` is best used for s
 
 ### Bash scripts
 
-Bash scripts are executable files that can run your command-line code. These are incredibly useful for saving and replicating commands you've used as well as automating those commands.
+Bash scripts are executable files that can run your command-line code. These are incredibly useful for saving and replicating commands you've used, as well as automating those commands.
 
 Use the `touch` command to generate a file: 
 
