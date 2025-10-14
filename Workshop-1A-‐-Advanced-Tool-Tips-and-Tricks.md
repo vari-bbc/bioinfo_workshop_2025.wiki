@@ -49,19 +49,19 @@ Firstly, we need to give `find` a directory to begin searching:
 
 We can use the `-maxdepth` argument to speed up our search and clean up our output. `-maxdepth` limits how far into the given directory `find` will search: 
 
-> find /varidata/researchtemp/hpctmp -maxdepth 3 
+`find /varidata/researchtemp/hpctmp -maxdepth 3` 
 
 Next, we know we're looking for a directory, so we will limit our search results to directories with the `-type d` argument (`-type f` would be used to locate a file): 
 
-> find /varidata/researchtemp/hpctmp -maxdepth 3 -type d  
+`find /varidata/researchtemp/hpctmp -maxdepth 3 -type d`
 
 It contains "day1A", so we use `-name` to tell the program the results should contain "day1A":
 
-> find /varidata/researchtemp/hpctmp -maxdepth 3 -type d -name "day1A"
+`find /varidata/researchtemp/hpctmp -maxdepth 3 -type d -name "day1A"`
 
 We know we'll have access to the directory we're searching for, so we can ignore directories for which you have no permissions. `2> /dev/null` removes permission errors from output: 
 
-> find /varidata/researchtemp/hpctmp -maxdepth 3 -type d -name "day1A" 2> /dev/null
+`find /varidata/researchtemp/hpctmp -maxdepth 3 -type d -name "day1A" 2> /dev/null`
 
 Once you've found it, navigate to it in your VS Code session: 
     File > Open Folder 
@@ -84,11 +84,11 @@ Parallelization is a very powerful computation technique you can use to split pr
 
 Firstly, we need some data to work on. Let's build some symlinks of fastq files found in `../day1B/RNA_GSE123235/raw_data/`
 
-> ln -sr ../../day1B/RNA_GSE123235/raw_data/SRR*.fastq.gz ./
+`ln -sr ../../day1B/RNA_GSE123235/raw_data/SRR*.fastq.gz ./`
 
 Now, we'll load two modules: parallel and fastqc
 
-> module load bbc2/parallel/parallel-20240922 bbc2/fastqc/fastqc-0.12.1 
+`module load bbc2/parallel/parallel-20240922 bbc2/fastqc/fastqc-0.12.1`
 
 Let's run fastqc on the fastq files without using `parallel` (we can use `time` to measure how fast it goes): 
 
@@ -99,15 +99,15 @@ Let's run fastqc on the fastq files without using `parallel` (we can use `time` 
 
 To run this in parallel, first we must call `parallel`: 
 
-> parallel
+`parallel`
 
 For the first test, we'll use the `--dryrun` tag to see what commands `parallel` will execute before running them: 
 
-> parallel --dryrun
+`parallel --dryrun`
 
 Next, we tell `parallel` what tool we want to parallelize: 
 
-> parallel --dryrun fastqc
+`parallel --dryrun fastqc`
 
 We can feed the same list as we did before: `*.fastq.gz`, but we need to inform parallel that we're giving it split input using `:::` 
 
@@ -124,7 +124,7 @@ We can feed the same list as we did before: `*.fastq.gz`, but we need to inform 
 
 Once you've confirmed the commands will run correctly, we can remove `--dryrun` and run `parallel` for real:
 
-> parallel fastqc ::: *.fastq.gz  # This goes much faster
+`parallel fastqc ::: *.fastq.gz  # This goes much faster`
 
 We can also add the time command to compare it against `fastqc` without `parallel`: 
 
@@ -135,11 +135,11 @@ We can also add the time command to compare it against `fastqc` without `paralle
 
 Parallel can be fed a list of input using a file: 
 
-> ls *.fastq.gz > input.txt
+`ls *.fastq.gz > input.txt`
 
 Instead of using 3 hyphens `:::`, we use four hyphens `::::` to indicate that the information is listed in a file. 
 
-> parallel fastqc :::: input.txt
+`parallel fastqc :::: input.txt`
 
     $ time parallel fastqc :::: input.txt  
     real    0m13.437s  # No real difference in time 
@@ -148,14 +148,14 @@ Instead of using 3 hyphens `:::`, we use four hyphens `::::` to indicate that th
 
 `parallel` can be used with most tools, but keep in mind that it multiplies the load on your available resources. Without restrictions, `parallel` will use *all* the cores available to it. You can use the `-j` tag in parallel to restrict the number of cores `parallel` uses simultaneously. 
 
-> parallel -j 2 fastqc :::: input.txt #will only run on two cores at a time
+`parallel -j 2 fastqc :::: input.txt #will only run on two cores at a time`
 
     $ time parallel -j 2 fastqc :::: input.txt
     real    0m27.268s  # No real time benefit when just running 2 cores                                                                                   
     user    1m27.412s  # Still using more computer resources than a non-parallel run                                                                                    
     sys     0m7.194s
 
-> parallel -j 4 fastqc :::: input.txt
+`parallel -j 4 fastqc :::: input.txt`
 
     $ time parallel -j 4 fastqc :::: input.txt
     real    0m13.771s  # Running 4 threads, we get all of the benefit                                                                          
@@ -170,7 +170,7 @@ Core availability on the HPC is ultimately restricted by the node and the number
 
 Let's start a new tmux session. 
 
-> tmux new -s new_session
+`tmux new -s new_session`
 
 This should bring you to a fresh terminal window with a green line along the bottom. You've opened a `tmux` session and can now interact with it once after using "ctrl" + "b":
 
@@ -182,31 +182,31 @@ This should bring you to a fresh terminal window with a green line along the bot
 
 We can also create new sessions inside a tmux session: 
 
-> tmux new -s newer_session -d  # Errors without -d tag
+`tmux new -s newer_session -d  # Errors without -d tag`
 
 Use "ctrl" + "b" then "d" to "detach" or exit from the `tmux` session, though it does not close any processes
 
 If you log out of your terminal or exit `tmux`, you can log back in and find your old session using
 
-> tmux ls               # To see your old sessions
+`tmux ls               # To see your old sessions`
 
-> tmux attach -t <ID#>  # <ID#> is the number you find all the way to the left in your `tmux ls` output
+`tmux attach -t <ID#>  # <ID#> is the number you find all the way to the left in your `tmux ls` output`
 
 When you've made too many sessions and you don't need any of them use this: 
 
-> tmux kill-session -a  # Kills all sessions except for the one you're currently in
+`tmux kill-session -a  # Kills all sessions except for the one you're currently in`
 
-> tmux kill-server      # Kills all tmux sessions
+`tmux kill-server      # Kills all tmux sessions`
 
 ### Rscript -e
 
 We're using R, so we'll need to load an R module:
 
-> module load bbc2/R/R-4.5.0
+`module load bbc2/R/R-4.5.0`
 
 Rscript is most commonly used to run `.R` files, but it can be used to run small tasks in the command line without having to run a file using the `-e` tag. 
 
-> Rscript -e 
+`Rscript -e`
 
 It can be used as a calculator:
 
@@ -267,7 +267,7 @@ Bash scripts are executable files that can run your command-line code. These are
 
 Use the `touch` command to generate a file: 
 
-> touch bash_script.sh
+`touch bash_script.sh`
 
 You can open your bash script in VS Code to edit it. One of the more useful commands is the `echo` command, which is bash's "print" function. 
 
