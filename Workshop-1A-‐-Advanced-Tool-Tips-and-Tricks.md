@@ -92,8 +92,8 @@ Now, we'll load two modules: parallel and fastqc
 Let's run fastqc on the fastq files without using `parallel` (we can use `time` to measure how fast it goes): 
 
     $ time fastqc *.fastq.gz  # This takes about 30 seconds to run
-    real    0m25.311s  # Real time                                                                         │
-    user    0m24.606s  # CPU time                                                                          │
+    real    0m25.311s  # Real time                                                                         
+    user    0m24.606s  # CPU time                                                                          
     sys     0m1.030s   # Time used by the system (not important)
 
 To run this in parallel, first we must call `parallel`: 
@@ -125,11 +125,11 @@ Once you've confirmed the commands will run correctly, we can remove `--dryrun` 
 
 > parallel fastqc ::: *.fastq.gz  # This goes much faster
 
-We can also add the time command to compare it against fastqc without `parallel`: 
+We can also add the time command to compare it against `fastqc` without `parallel`: 
 
     $ time parallel fastqc ::: *.fastq.gz  # To see how fast it goes
-    real    0m13.585s  # Half the time                                                                            │
-    user    1m55.001s  # ~4x the amount of CPU time                                                               │
+    real    0m13.585s  # Half the time                                                                            
+    user    1m55.001s  # ~4x the amount of CPU time                                                               
     sys     0m10.868s
 
 Parallel can be fed a list of input using a file: 
@@ -141,8 +141,8 @@ Instead of using 3 hyphens `:::`, we use four hyphens `::::` to indicate that th
 > parallel fastqc :::: input.txt
 
     $ time parallel fastqc :::: input.txt  
-    real    0m13.437s  # No real difference in time                                                         │
-    user    1m51.516s  # Still about ~4x the amount of CPU time              
+    real    0m13.437s  # No real difference in time 
+    user    1m51.516s  # Still about ~4x the amount of CPU time 
     sys     0m10.765s
 
 `parallel` can be used with most tools, but keep in mind that it multiplies the load on your available resources. Without restrictions, `parallel` will use *all* the cores available to it. You can use the `-j` tag in parallel to restrict the number of cores `parallel` uses simultaneously. 
@@ -150,15 +150,15 @@ Instead of using 3 hyphens `:::`, we use four hyphens `::::` to indicate that th
 > parallel -j 2 fastqc :::: input.txt #will only run on two cores at a time
 
     $ time parallel -j 2 fastqc :::: input.txt
-    real    0m27.268s  # No real time benefit when just running 2 cores                                                                                   │
-    user    1m27.412s  # Still using more computer resources than a non-parallel run                                                                                    │
+    real    0m27.268s  # No real time benefit when just running 2 cores                                                                                   
+    user    1m27.412s  # Still using more computer resources than a non-parallel run                                                                                    
     sys     0m7.194s
 
 > parallel -j 4 fastqc :::: input.txt
 
     $ time parallel -j 4 fastqc :::: input.txt
-    real    0m13.771s  # Running 4 threads, we get all of the benefit                                                                          │
-    user    1m29.855s  # And we don't use as many resources                                       │
+    real    0m13.771s  # Running 4 threads, we get all of the benefit                                                                          
+    user    1m29.855s  # And we don't use as many resources                                       
     sys     0m7.390s
 
 Core availability on the HPC is ultimately restricted by the node and the number of cores requested on the session start page. The same restrictions apply to the RAM available. Basically, if you want to maximize speed by running `parallel`, you'll need to maximize your available cores and RAM. 
