@@ -25,6 +25,7 @@ VS Code is a feature-rich text editor that is available to all HPC users through
 <img width="953" height="916" alt="VS_Code_newsession_Screenshot_3" src="https://github.com/user-attachments/assets/38737fb9-36a5-4b1c-abc0-49257052fef2" />
 
 8. Open a Terminal in VS Code
+
 To open the terminal in VS Code, click the menu button found at the top left of `EXPLORER`. 
 Click "Terminal" and then "New Terminal"
 OR 
