@@ -223,7 +223,7 @@ It can be used as a calculator:
     $ Rscript -e 'log(5,2)'  # Logarithms (log2 of 5)
     [1] 2.321928
     $ Rscript -e '5%%2'  # Modulus (shows only the remainder from a division calculation)
-    [1] 2
+    [1] 1
 
 String lines of R code together with `;` to get multiple results: 
 
