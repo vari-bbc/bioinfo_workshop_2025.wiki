@@ -10,7 +10,7 @@ VS Code is a feature-rich text editor that is available to all HPC users through
 <img width="954" height="915" alt="onDemand_screenshot_2" src="https://github.com/user-attachments/assets/0db37d01-1d28-4db7-9a76-2af80622a810" />
 
 3. You can prioritize partitions for your session using commas between node types: `short,long,bigmem`
-4. Runtime of 1 hour
+4. Runtime of 2 hours
 
 <img width="677" height="781" alt="VS_Code_newsession_Screenshot_4" src="https://github.com/user-attachments/assets/e5031db5-1ca7-4aea-a9ef-0b8c340f5c74" />
 
