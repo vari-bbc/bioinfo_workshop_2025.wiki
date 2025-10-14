@@ -188,15 +188,13 @@ Use "ctrl" + "b" then "d" to "detach" or exit from the `tmux` session, though it
 
 If you log out of your terminal or exit `tmux`, you can log back in and find your old session using
 
-`tmux ls               # To see your old sessions`
-
-`tmux attach -t <ID#>  # <ID#> is the number you find all the way to the left in your `tmux ls` output`
+    tmux ls               # To see your old sessions
+    tmux attach -t <ID#>  # <ID#> is the number you find all the way to the left in your `tmux ls` output
 
 When you've made too many sessions and you don't need any of them use this: 
 
-`tmux kill-session -a  # Kills all sessions except for the one you're currently in`
-
-`tmux kill-server      # Kills all tmux sessions`
+    tmux kill-session -a  # Kills all sessions except for the one you're currently in
+    tmux kill-server      # Kills all tmux sessions
 
 ### Rscript -e
 
