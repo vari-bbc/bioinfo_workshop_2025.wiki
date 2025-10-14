@@ -295,8 +295,50 @@ Now execute your bash script and add two arguments to the end of the command:
     $ sh bash_script.sh Hi there
     Hello world
     Hi there
+
+Use bash scripts to save commands as variables and call them
+
+    x="Hello"  # Be careful to NOT use spaces when defining variables while writing in bash
+    y="world"
+    echo $x $y
+    echo $1 $2
+    var=$(ls *.fastq.gz)  # Save command output as a variable with parentheses $(<command>)
+    echo ${var}           # Call your command line variable with curly brackets ${<var_name>}
     
+Call software modules in your bash script and execute code with them: 
 
+    module load bbc2/fastqc/fastqc-0.12.1
+    fastqc *.fastq.gz 
 
+Use them as a place to save commands and have all the output in one place:
 
+    module load bbc2/parallel/parallel-20240922
+    module load bbc2/fastqc/fastqc-0.12.1
+    
+    file_list=$(ls *.fastq.gz)  
+
+    parallel --dryrun -j 4 fastqc ::: ${file_list}  
+
+    time parallel -j 4 fastqc ::: ${file_list}
+
+Save output from your bash script with the `>` operator: 
+
+    $ sh bash_script.sh > output.txt
+    .... 
+
+View your putout with the `cat` command: 
+
+    $ cat output.txt
+    fastqc SRR8269910_1.fastq.gz
+    fastqc SRR8269910_2.fastq.gz
+    fastqc SRR8269911_1.fastq.gz
+    fastqc SRR8269911_2.fastq.gz
+    ....
+
+Save *all* output from your bash script with the `>` and `2>&1` operator:
+
+    $ sh bash_script.sh > output.txt 2>&1
+    $ cat output.txt
+    ....
+ 
 
