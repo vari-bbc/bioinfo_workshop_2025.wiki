@@ -30,7 +30,7 @@ Click "Terminal" and then "New Terminal"
 OR 
 Press "ctrl" + "shift" + "`"
 
-### Using find
+### Find
 
 Bash's `find` tool is a great resource for searching through files and directories if you're not sure where they are, but you know some information about them. 
 
@@ -78,7 +78,7 @@ Once you've made it to your target directory, make yourself a new directory and 
 
 Now we can do some bioinformatics projects. 
 
-### Using GNU parallel 
+### GNU parallel 
 
 Parallelization is a very powerful computation technique you can use to split processes into threads so your processors can spread the computation across multiple cores to finish them faster. A lot of bioinformatics tools have an option called "threads" that tells the code to split your process up and to finish it faster. Even using tools with built-in parallelization, they may take a while to run, and you may have multiple jobs you need to run. The `parallel` tool allows you to run those multi-core jobs concurrently. 
 
@@ -164,7 +164,7 @@ Instead of using 3 hyphens `:::`, we use four hyphens `::::` to indicate that th
 
 Core availability on the HPC is ultimately restricted by the node and the number of cores requested on the session start page. The same restrictions apply to the RAM available. Basically, if you want to maximize speed by running `parallel`, you'll need to maximize your available cores and RAM. 
 
-### Using tmux
+### tmux
 
 `tmux` is short for Terminal Multiplexer and is used to run concurrent terminal sessions *within* a single session. It's a way to "parallelize" your terminal sessions as well as organize jobs and run them in the background even after you log off the HPC. You can even run `tmux` in VS Code's terminal.
 
@@ -198,7 +198,7 @@ When you've made too many sessions and you don't need any of them use this:
 
 > tmux kill-server      # Kills all tmux sessions
 
-### Using Rscript 
+### Rscript 
 
 We're using R, so we'll need to load an R module:
 
@@ -257,5 +257,5 @@ Pass arguments from outside the command line into your Rscript expression
 
 The biggest thing to take away from this is that `Rscript -e` is best used for small tasks you don't need to save. 
 
-### Using bash scripts
+### Bash scripts
 
