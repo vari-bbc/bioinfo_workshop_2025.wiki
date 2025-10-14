@@ -250,6 +250,7 @@ We can view and manipulate files:
     > '
 
 Pass arguments from outside the command line into your Rscript expression
+
     $ Rscript -e "args<-commandArgs(TRUE); print(args[1]); print(args[2])" string1 string2
     > [1] "string1"
     > [1] "string2"
