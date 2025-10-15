@@ -2,6 +2,8 @@
 
 For all the commands in this section. We first need to copy the workshop material to your home dir. 
 
+In your VS Code session: File > Open Folder OR Press "ctrl" + "k", then "ctrl" + "o" Then type `~`, which means your home dir. This will restart your session and bring up a list of files in the EXPLORER tab on the left. Then open a terminal if you do not have one: 
+
 `mkdir -p ~/bbc_workshop_2025/day1B`
 
 `cd ~/bbc_workshop_2025/day1B`
