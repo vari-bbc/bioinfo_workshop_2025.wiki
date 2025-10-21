@@ -21,13 +21,17 @@ img1
 3. Choose the following options
 	- **Python Version**
 		`bbc2/python3/python-3.13.7_for_jupyter`
+		
 	- **Partition**
 		`workshop`
+		
 	- **\#CPUs**
 		`1`
-		**Runtime (in hours)**
+		
+	- **Runtime (in hours)**
 		`2`
-4. Click **Launch**. You will be redirected to the interactive sessions tab.
+		
+3. Click **Launch**. You will be redirected to the interactive sessions tab.
 
 img2
 
@@ -45,8 +49,6 @@ Take a closer look on how the Jupyter Notebook is run on the HPC :
 img3
 
 The dashboard displays a file explorer of the working directory, which in our case is `/home`. You can see the folder of the virtual environment we are using: `jupyter_bbc2_python3_python-3.13.7_for_jupyter_`. For each python version you load, there is going to be a dedicated installation of a base virtual environment.
-
-
 
 
 There is also the **Running** tab, which let's you see which kernels and terminals are running. It's useful if you have multiple notebooks running with different kernels, and lets you shut down processes to free resources if needed.
@@ -75,20 +77,105 @@ There are multiple ways to run a Jupyter Notebook with isolate dependencies per 
     To make the environment available as a Jupyter kernel, install `ipykernel` within it.
 
 
-In our case, we are going to use `venv`
+In our case, we are going to use `venv`.
 
+1. Open a Terminal session in the Dashboard.
+>[!TIP]
+>Always check which version of `python` and `pip` are active in your path. Specially if your `conda` auto-activates when a new session starts. You can check this with the command `which`.
 
-1. Create a virtual environment 
-`python -m venv .venv_worshop`
+2. Create a virtual environment 
+
+`python -m venv .venv_workshop`
+
+This will create a hidden folder called `.venv_workshop` in your home directory.
 
 2. Activate the environment
-`source .venv_worshop`/bin/activate`
 
-3. Install required packages
-`pip install pandas numpy ipykernel`
+`source .venv_worshop/bin/activate`
 
-4. Create a Jupyter kernel with a custom name (e.g., "workshop")
+3. Install packages
+
+`pip install ipykernel biopython numpy pandas`
+
+Only `ipykernel` it's required to run the notebook.
+
+
+4. Create a Jupyter kernel with a custom name "workshop".
+
 `python -m ipykernel install --user --name=workshop --display-name "Python (workshop)"`
 
->[!TIP]
->Always check which version of `python` and `pip` are active in your path. Specially if your `conda` auto-activates when a new session starts.
+>[!NOTE]
+>A **kernel** is the process that executes your code; each notebook is attached to exactly one kernel at a time. You can run as many `kernels` as you need
+
+This command means:
+- `--user`: Installs the kernel spec in the user's Jupyter directory.
+- `--name`: Specifies the internal name of the kernel.
+- `--display-name`: Specifies the name that will appear in Jupyter's kernel selection menu.
+
+You can use  `jupyter kernelspec list` to check all available kernels.
+
+<details>
+<summary>Click here for conda instructions</summary>
+<pre> # create & activate <br> conda create -n hpc-demo python=3.11 -y <br> conda activate hpc-demo <br> <br> # install packages <br> conda install -y ipykernel biopython numpy pandas <br> <br> # register this environment as a Jupyter kernel <br> python -m ipykernel install --user --name hpc-demo --display-name "Python (hpc-demo)"</pre>
+</details>
+
+
+## Using the Notebook
+
+Create a new **Jupyter Notebook** either by using the menu (`File` > `New` > `Notebook`), or check if there is an `Untitled.ipynb` file in you file browser.
+
+Once you open a new notebook, you will be ask to choose a **kernel**. If everything went smoothly, you should be able to choose the `"Python (workshop)"` kernel from the list. 
+
+Now you will be able to run `python` code inside the interactive notebook and use any packages you have installed inside your environment. It's also possible to install new packages with `pip` on the terminal, just be mindful of what environment is activated.
+
+- Let's do a sanity check and see which Python/kernel it's using. Create a empty cell and run the following:
+```python
+import sys, os
+print("Python version:", sys.version)
+print("Executable:    ", sys.executable)
+print("VIRTUAL_ENV:   ", os.environ.get("VIRTUAL_ENV"))
+print("CONDA_PREFIX:  ", os.environ.get("CONDA_PREFIX"))
+```
+
+- What about the packages we installed?
+```python
+import pandas as pd
+import numpy as np
+from Bio.Seq import Seq
+```
+
+- Let's check how a data frame looks in Jupyter.
+```python
+df = pd.DataFrame({
+    "sample_id": [f"S{i:03d}" for i in range(1, 6)],
+    "value": [1.2, 3.4, 2.2, 5.5, 4.1],
+    "group": ["A", "A", "B", "B", "A"],
+})
+
+# In notebooks, the last expression renders as an HTML table:
+df
+
+```
+
+```python
+from Bio.Seq import Seq
+seq = Seq("ATGGCCATTGTAATGGGCCGCTGAAAGGGTGCCCGATAG")
+print("DNA seq:            ", seq)
+print("Reverse complement: ", seq.reverse_complement())
+print("Protein (translate):", seq.translate())
+```
+
+## JupyterLab
+
+Do you see a button in the top right of the Notebook that says `JupyterLab`? Let's click it.
+
+>**JupyterLab** is an enhanced, next-generation interface for Project Jupyter, offering a more flexible and powerful environment than the classic Jupyter Notebook.
+
+### Advantages of Using **JupyterLab** Over the Classic **Notebook**
+
+- **Multi-Document Interface** – Work with multiple notebooks and files side by side.
+- **IDE-Like Features** – Offers drag-and-drop, command palette, and split views.
+- **Better File Management** – Edit and view various file types in one place.
+- **Extension Support** – Easily add tools like Git or variable inspectors.
+- **Modern Interface** – More intuitive and efficient for complex workflows.
+- **Enhanced Outputs** – View and compare multiple results simultaneously.
