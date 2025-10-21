@@ -1,1 +1,0 @@
-Workshop 2 - Version control (git), Github, Docker (via Singularity), BBC environment modules, conda. Getting these things to play nicely in Jupyter notebooks, R projects/RStudio, VSCode focusing on the VAI OnDemand setup.
