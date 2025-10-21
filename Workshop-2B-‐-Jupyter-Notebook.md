@@ -91,11 +91,11 @@ This will create a hidden folder called `.venv_workshop` in your home directory.
 
 2. Activate the environment
 
-`source .venv_worshop/bin/activate`
+`source .venv_workshop/bin/activate`
 
 3. Install packages
 
-`pip install ipykernel biopython numpy pandas`
+`pip install ipykernel biopython numpy pandas `
 
 Only `ipykernel` it's required to run the notebook.
 
@@ -122,13 +122,13 @@ You can use  `jupyter kernelspec list` to check all available kernels.
 
 ## Using the Notebook
 
-Create a new **Jupyter Notebook** either by using the menu (`File` > `New` > `Notebook`), or check if there is an `Untitled.ipynb` file in you file browser.
+Create a new **Jupyter Notebook** either by using the menu (`File` > `New` > `Notebook`), or check if there is an `Untitled.ipynb` that was created in your working directory.
 
 Once you open a new notebook, you will be ask to choose a **kernel**. If everything went smoothly, you should be able to choose the `"Python (workshop)"` kernel from the list. 
 
-Now you will be able to run `python` code inside the interactive notebook and use any packages you have installed inside your environment. It's also possible to install new packages with `pip` on the terminal, just be mindful of what environment is activated.
+Now you will be able to run `python` code inside the interactive notebook cells and use any packages you have installed in your environment. It's also possible to install new packages with `pip` on the terminal, just be mindful of what environment is activated.
 
-- Let's do a sanity check and see which Python/kernel it's using. Create a empty cell and run the following:
+- Let's do a sanity check and see which Python/kernel it's using. Create a empty  **code cell** and run the following:
 ```python
 import sys, os
 print("Python version:", sys.version)
@@ -154,7 +154,6 @@ df = pd.DataFrame({
 
 # In notebooks, the last expression renders as an HTML table:
 df
-
 ```
 
 ```python
@@ -173,9 +172,12 @@ Do you see a button in the top right of the Notebook that says `JupyterLab`? Let
 
 ### Advantages of Using **JupyterLab** Over the Classic **Notebook**
 
-- **Multi-Document Interface** – Work with multiple notebooks and files side by side.
-- **IDE-Like Features** – Offers drag-and-drop, command palette, and split views.
-- **Better File Management** – Edit and view various file types in one place.
-- **Extension Support** – Easily add tools like Git or variable inspectors.
-- **Modern Interface** – More intuitive and efficient for complex workflows.
-- **Enhanced Outputs** – View and compare multiple results simultaneously.
+-  **Multi-Document Interface** – Work with multiple notebooks and files side by side.
+-. **IDE-Like Features** – Offers drag-and-drop, command palette, and split views.
+-. **Better File Management** – Edit and view various file types in one place.
+-. **Extension Support** – Easily add tools like Git or variable inspectors.
+-. **Modern Interface** – More intuitive and efficient for complex workflows.
+-. **Enhanced Outputs** – View and compare multiple results simultaneously.
+
+
+## Exercise
