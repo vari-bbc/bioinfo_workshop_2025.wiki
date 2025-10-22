@@ -16,7 +16,8 @@ This part of workshop goes into using OnDemand (`Jupyter Notebook` and `VS Code`
 1. Login into [OnDemand](https://ondemand.vai.zone)
 2. Click  in the Jupyter Notebook App icon.
 
-img1
+<img width="1459" height="804" alt="ondemand_login1" src="https://github.com/user-attachments/assets/60af164f-38d4-4803-ac50-417b5839cd2d" />
+
 
 3. Choose the following options
 	- **Python Version**
@@ -26,14 +27,15 @@ img1
 		`workshop`
 		
 	- **\#CPUs**
-		`1`
+		`2`
 		
 	- **Runtime (in hours)**
 		`2`
 		
 3. Click **Launch**. You will be redirected to the interactive sessions tab.
 
-img2
+<img width="1378" height="1082" alt="ondemand_sess1" src="https://github.com/user-attachments/assets/68f6873c-97e1-43b8-93aa-c4e3b8bb242f" />
+
 
 Take a closer look on how the Jupyter Notebook is run on the HPC :
 
@@ -46,7 +48,8 @@ Take a closer look on how the Jupyter Notebook is run on the HPC :
 
 ## Jupyter Dashboard
 
-img3
+<img width="1378" height="778" alt="jp_server1" src="https://github.com/user-attachments/assets/90a097e9-6dd4-4cab-a416-1dbac4695f59" />
+
 
 The dashboard displays a file explorer of the working directory, which in our case is `/home`. You can see the folder of the virtual environment we are using: `jupyter_bbc2_python3_python-3.13.7_for_jupyter_`. For each python version you load, there is going to be a dedicated installation of a base virtual environment.
 
@@ -72,36 +75,45 @@ There are multiple ways to run a Jupyter Notebook with isolate dependencies per 
     An enhanced alternative to `venv`, offering better performance and compatibility with older Python versions.
     `python -m pip install --user virtualenv && python -m virtualenv .venv`
 - **conda**:  
-    `conda create -n myenv python=3.11 conda activate myenv`
+    `conda create -n myenv python=3.13.7 conda activate myenv`
     To make the environment available as a Jupyter kernel, install `ipykernel` within it.
 
 
 In our case, we are going to use `venv`.
 
 1. Open a Terminal session in the Dashboard.
+
 >[!TIP]
 >Always check which version of `python` and `pip` are active in your path. Specially if your `conda` auto-activates when a new session starts. You can check this with the command `which`.
 
 2. Create a virtual environment 
 
-`python -m venv .venv_workshop`
+```bash
+python -m venv .venv_workshop
+```
 
 This will create a hidden folder called `.venv_workshop` in your home directory.
 
 2. Activate the environment
 
-`source .venv_workshop/bin/activate`
+```bash
+source .venv_workshop/bin/activate
+```
 
 3. Install packages
 
-`pip install ipykernel biopython numpy pandas `
+```bash
+pip install ipykernel biopython numpy pandas
+```
 
 Only `ipykernel` it's required to run the notebook.
 
 
 4. Create a Jupyter kernel with a custom name "workshop".
 
-`python -m ipykernel install --user --name=workshop --display-name "Python (workshop)"`
+```bash
+python -m ipykernel install --user --name=workshop --display-name "Python (workshop)"
+```
 
 >[!NOTE]
 >A **kernel** is the process that executes your code; each notebook is attached to exactly one kernel at a time. You can run as many `kernels` as you need
@@ -123,18 +135,29 @@ You can use  `jupyter kernelspec list` to check all available kernels.
 
 Create a new **Jupyter Notebook** either by using the menu (`File` > `New` > `Notebook`), or check if there is an `Untitled.ipynb` that was created in your working directory.
 
+<img width="1378" height="898" alt="nb_1" src="https://github.com/user-attachments/assets/3374095c-7323-4cf5-aaf5-a34e299b7423" />
+
+
 Once you open a new notebook, you will be ask to choose a **kernel**. If everything went smoothly, you should be able to choose the `"Python (workshop)"` kernel from the list. 
 
 Now you will be able to run `python` code inside the interactive notebook cells and use any packages you have installed in your environment. It's also possible to install new packages with `pip` on the terminal, just be mindful of what environment is activated.
 
-- Let's do a sanity check and see which Python/kernel it's using. Create a empty  **code cell** and run the following:
+- Let's do a sanity check and see which Python/kernel it's using. Create a empty **code cell** and run the following:
 
 ```python
 import sys, os
 print("Python version:", sys.version)
 print("Executable:    ", sys.executable)
 print("VIRTUAL_ENV:   ", os.environ.get("VIRTUAL_ENV"))
-print("CONDA_PREFIX:  ", os.environ.get("CONDA_PREFIX"))
+```
+
+Then create a Markdown cell with the following text:
+
+```markdown
+# A first-level heading
+## A second-level heading
+### A third-level heading
+This is normal text.
 ```
 
 - What about the packages we installed?
@@ -213,15 +236,17 @@ You can follow the instructions [from the first workshop](https://github.com/var
 module load bbc2/python3/python-3.13.7_for_jupyter
 ```
 
-4. Create a new `venv` virtual environment following the steps used in [Environments](#Environments). Let's change the name of the folder and add a 2 at the end:
+4. Create a new `venv` virtual environment following the steps used in [Environments](#Environments). Let's change the name of the folder and append `_adv` at the end:
 
 ```bash
-python -m venv .venv_workshop2
+python -m venv .venv_workshop_adv
 ```
+
+Then activate the environment.
 
 <details>
 <summary>Click here for the rest of the instructions</summary>
-<pre> # activate de environment <br> source .venv_workshop/bin/activate<br> </pre>
+<pre> # activate de environment <br> source .venv_workshop_adv/bin/activate<br> </pre>
 </details>
 
 5. Clone the repo using `git`. This will copy all the files into your home directory.
@@ -235,16 +260,19 @@ Look for the `requirments_workshop.txt` file. This file has a list of all packag
 6. Check what version of `pip` is activate. Install the dependencies with `pip`. 
 
 ```bash
-pip install -r requirements.txt
+pip install -r bioinfo_workshop_2025/requirements_workshop2.txt
 ```
 
-7. Install the kernel:
+7. Install the new kernel:
 
 ```bash
-python -m ipykernel install --user --name=workshop2 --display-name "Python (workshop2)"
+python -m ipykernel install --user --name=workshop_adv --display-name "Python (workshop_adv)"
 ```
 
-8. Now open the `nb_workshop2.ipynb` notebook and select the select kernel.
+8. Now open the `nb_workshop2.ipynb` notebook and select the `workshop_adv` kernel.
+
+
+
 
 ## References
 
