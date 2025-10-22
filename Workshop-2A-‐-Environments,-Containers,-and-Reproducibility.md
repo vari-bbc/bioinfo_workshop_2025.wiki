@@ -60,7 +60,9 @@ Quick command list:
 | how to use the software for a given module | after loading, look at any instructions that print to screen. also try using `command --help` or `man command` |
 
 The BBC has some additional information about our environmental modules at VAI on [our SharePoint page](https://vanandelinstitute.sharepoint.com/sites/BBC/SitePages/BBC-Software-on-HP.aspx).
-<img width="1440" height="789" alt="Screenshot_2025-10-02_at_12 18 39_PM" src="https://github.com/user-attachments/assets/c29fd9b1-252b-4f15-88bf-996bea6b5182" />
+
+<img width="1440" alt="Screenshot_2025-10-02_at_12 18 39_PM" src="https://github.com/user-attachments/assets/c29fd9b1-252b-4f15-88bf-996bea6b5182" />
+
 
 > [!NOTE]
 > How many python modules does the BBC have? 
@@ -76,8 +78,8 @@ Rate how difficult this experience was on a scale of 1 (easy) to 5 (extremely di
 
 1. [Request the BBC](https://varibbc.atlassian.net/servicedesk/customer/portal/1/group/1/create/14) to install the software and create a module (usually a quick process)! – usable by anyone at VAI
     
-<img width="1440" height="787" alt="Screenshot_2025-10-02_at_12 21 16_PM" src="https://github.com/user-attachments/assets/4065f48f-e4fc-4f67-a385-6f35bed834fd" />
-<img width="1440" height="787" alt="Screenshot_2025-10-02_at_12 21 31_PM" src="https://github.com/user-attachments/assets/2bd52aa6-ce98-4155-a9e6-6f6d5b1ce871" />
+<img width="1440" alt="Screenshot_2025-10-02_at_12 21 16_PM" src="https://github.com/user-attachments/assets/4065f48f-e4fc-4f67-a385-6f35bed834fd" />
+<img width="1440" alt="Screenshot_2025-10-02_at_12 21 31_PM" src="https://github.com/user-attachments/assets/2bd52aa6-ce98-4155-a9e6-6f6d5b1ce871" />
 
 2. conda – usually personal for your user
 3. docker/singularity – usable by whoever can access the file
@@ -99,7 +101,7 @@ The key feature we’ll highlight here is environment management: creating isola
 
 Conda has easy-to-follow installation instructions [here](https://www.anaconda.com/docs/getting-started/miniconda/install) (I’d recommend using miniconda via the command-line on the HPC).
 
-<img width="2696" height="2966" alt="Screenshot_2025-10-08_at_10 52 12_AM" src="https://github.com/user-attachments/assets/4699b51c-55f4-4abf-b885-5dcbdfe553d6" />
+<img width="2696" alt="Screenshot_2025-10-08_at_10 52 12_AM" src="https://github.com/user-attachments/assets/4699b51c-55f4-4abf-b885-5dcbdfe553d6" />
 
 However, a few tips and disclaimers about using conda at VAI:
 
@@ -232,7 +234,7 @@ You’ll notice that a few of the BBC’s modules are actually just singularity 
 
 - see also: more info on OnDemand [here](https://vanandelinstitute.sharepoint.com/sites/SC/SitePages/HPC-OnDemand.aspx)
     
-<img width="1440" height="789" alt="Screenshot_2025-10-02_at_12 27 21_PM" src="https://github.com/user-attachments/assets/68e63ae9-a94a-42eb-9ac5-073b2d0578e3" />
+<img width="1440" alt="Screenshot_2025-10-02_at_12 27 21_PM" src="https://github.com/user-attachments/assets/68e63ae9-a94a-42eb-9ac5-073b2d0578e3" />
 
 One of our available HPC OnDemand apps: RStudio – what we’ll use briefly in this next section. RStudio lets us see the ideas of environments and version control in action.
 
@@ -284,7 +286,7 @@ Open RStudio OnDemand:
 3. Check **“Create a git repository”** box. This step is optional, but we’ll use it to connect to our earlier section on version control! 
 4. (Optional)  check **“Use renv with this project”** – We *won’t* use this in this workshop, but `renv` is a way to create reproducible environments for your R projects. Read more about it [here](https://rstudio.github.io/renv/articles/renv.html)!
     
-<img width="549" height="393" alt="Screenshot_2025-10-21_at_12 30 14_PM" src="https://github.com/user-attachments/assets/6b5aca98-6a44-41f7-a5de-90e15f406b7d" />
+<img width="549" alt="Screenshot_2025-10-21_at_12 30 14_PM" src="https://github.com/user-attachments/assets/6b5aca98-6a44-41f7-a5de-90e15f406b7d" />
 
 5. When this is complete, RStudio:
     - creates a `.Rproj` file
@@ -317,7 +319,7 @@ Read more about R Projects, [here](https://r4ds.hadley.nz/workflow-scripts.html#
 
 a little note: part of the benefit of the BBC is the personnel here. When it comes to your computing needs, you have great resources at your disposal – google, forums, even LLMs – but don’t forget that when you’ve hit dead-ends, you can also reach out to the experts who work in your same building. If you have a specific issue you can’t figure out, [create a Jira issue](https://varibbc.atlassian.net/servicedesk/customer/portal/1/group/1) or come talk to us – odds are that we’ve either experienced something similar or can point you to other resources. We’re happy to help, and can get you on the right track.
 
-<img width="2784" height="3054" alt="Screenshot_2025-10-08_at_4 48 46_PM" src="https://github.com/user-attachments/assets/26142c97-a6d9-4161-a1fa-9eedd5b48fb6" />
+<img width="2784" alt="Screenshot_2025-10-08_at_4 48 46_PM" src="https://github.com/user-attachments/assets/26142c97-a6d9-4161-a1fa-9eedd5b48fb6" />
 
 
 
