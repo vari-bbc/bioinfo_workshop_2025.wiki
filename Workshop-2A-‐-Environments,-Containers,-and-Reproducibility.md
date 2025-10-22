@@ -88,7 +88,7 @@ Rate how difficult this experience was on a scale of 1 (easy) to 5 (extremely di
 
 ---
 
-### conda
+## conda
 
 Conda is an open source package management system and environment management system for installing multiple versions of software packages and their dependencies and switching easily between them.
 
@@ -144,19 +144,19 @@ You’ll notice that a few of the BBC’s modules are actually just singularity 
 *how we track and share our reproducible work*
 
 1. Why Version Control?
-    - Git is like “track changes” for code and data files
-    - It records what changed, when, and by whom — and GitHub lets you share that history or collaborate.
-    - no need for `analysis_v1.R`, `analysis_v2.R,` `analysis_final.R`, `analysis_final_working.R`... etc.
+    - Git is like “track changes” for code and data files... no need for `analysis_v1.R`, `analysis_v2.R,` `analysis_final.R`, `analysis_final_working.R`, etc.
+    - It records what changed, when, and by whom.
+    - GitHub lets you share that history online or collaborate
 
 1. The Core Ideas
     
     
-    | Concept | What it means | Analogy |
-    | --- | --- | --- |
-    | **Repository (repo)** | A folder tracked by Git | A project binder |
-    | **Commit** | A snapshot of changes | A saved version |
-    | **Branch** | A line of development | A “draft” or experiment |
-    | **Remote** | A copy of the repo on GitHub | Cloud backup |
+    | Concept | What it means |
+    | --- | --- |
+    | **Repository (repo)** | A folder tracked by Git |
+    | **Commit** | A snapshot of changes |
+    | **Branch** | A line of development |
+    | **Remote** | A copy of the repo on GitHub |
     
     Most workflows involve a **local repo** on your laptop (or the HPC) and a **remote** copy on GitHub.
     
@@ -207,7 +207,7 @@ You’ll notice that a few of the BBC’s modules are actually just singularity 
 
   This keeps code and notebooks synchronized across the HPC, your own computer, and between your collaborators.
 
-1. Using Releases/Tags
+4. Using Releases/Tags
     - GitHub **releases** are snapshots of a repo at a specific tag (e.g., “v1.0”).
     - Useful for papers, analyses, or reproducible workflows — you can cite a specific version.
     - Interactive demo:
@@ -247,10 +247,10 @@ Open RStudio OnDemand:
     - Runtime - hours (for this, choose 2)
     - Basic vs. Advanced Options – we’ll only use the Basic options, but feel free to use Advanced Options for special use cases (multiple sessions being used at once, etc.)
 4. When job is ready, the status will change from “Starting” (in blue) to “Running” (in green). 
-    1. Click the “Connect to RStudio Server” button at the bottom
+    - Click the “Connect to RStudio Server” button at the bottom
 5. Quick orientation
-    1. should look familiar if you attended Hannah’s workshop or if you’ve worked with this on your own before!
-    2. Four panes:
+    - should look familiar if you attended Hannah’s workshop or if you’ve worked with this on your own before!
+    - Four panes:
         - **Source editor** – where scripts and R Markdown files live
         - **Console** – where commands run
         - **Environment/History** – lists variables, datasets, etc.
