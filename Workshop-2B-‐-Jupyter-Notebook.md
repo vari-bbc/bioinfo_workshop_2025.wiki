@@ -2,14 +2,14 @@
 
 This part of workshop goes into using OnDemand (`Jupyter Notebook` and `VS Code` plugins) to run an interactive notebook running `Python` on the HPC. 
 
-## What's `Jupyter`
+### What's Jupyter
 
->Jupyter is a large umbrella project that covers many different software offerings and tools, including the popular [Jupyter Notebook](https://jupyter-notebook.readthedocs.io/en/latest/) and [JupyterLab](https://jupyterlab.readthedocs.io/en/latest/) web-based notebook authoring and editing applications.
+>Jupyter is a large umbrella project that covers different software offerings and tools, including the popular [Jupyter Notebook](https://jupyter-notebook.readthedocs.io/en/latest/) and [JupyterLab](https://jupyterlab.readthedocs.io/en/latest/) web-based notebook authoring and editing applications.
 
 - **Jupyter = server + kernel(s) + a web UI.** 
 	- The server manages files/sessions.
 	- `kernels` run code (Python, R, Julia, etc.).
-	- **Notebook** or **JupyterLab** provides the UI. 
+	- **Notebook** or **JupyterLab** provides the User Interface. 
 
 ## Creating a Jupyter Notebook server
 
@@ -63,16 +63,15 @@ You can use the File menu or the **New** button to create:
 We are going to create a new terminal window to create a new virtual environment and `kernel`.
 ## Environments
 
-There are multiple ways to run a Jupyter Notebook with isolate dependencies per project, which avoids polluting you base python installation, and make reproducibility easier. Using `venv`, `virtualenv`, or `conda` depends on your needs and preference. 
+There are multiple ways to run a Jupyter Notebook with isolate dependencies per project, which avoids polluting your base python installation, and make reproducibility easier. Using `venv`, `virtualenv`, or `conda` depends on your needs and preference. 
 
-- **venv** (built into Python ≥ 3.3):  
+- **venv**:  
     A simple, lightweight option included with Python.
     `python -m venv .venv && source .venv/bin/activate`
-- **virtualenv** (faster, with extra features):  
+- **virtualenv**:  
     An enhanced alternative to `venv`, offering better performance and compatibility with older Python versions.
     `python -m pip install --user virtualenv && python -m virtualenv .venv`
-- **conda/mamba** (recommended for scientific and GPU workloads):  
-    Commonly used for data science environments that rely on compiled or GPU-accelerated libraries.
+- **conda**:  
     `conda create -n myenv python=3.11 conda activate myenv`
     To make the environment available as a Jupyter kernel, install `ipykernel` within it.
 
@@ -129,6 +128,7 @@ Once you open a new notebook, you will be ask to choose a **kernel**. If everyth
 Now you will be able to run `python` code inside the interactive notebook cells and use any packages you have installed in your environment. It's also possible to install new packages with `pip` on the terminal, just be mindful of what environment is activated.
 
 - Let's do a sanity check and see which Python/kernel it's using. Create a empty  **code cell** and run the following:
+
 ```python
 import sys, os
 print("Python version:", sys.version)
@@ -138,6 +138,7 @@ print("CONDA_PREFIX:  ", os.environ.get("CONDA_PREFIX"))
 ```
 
 - What about the packages we installed?
+
 ```python
 import pandas as pd
 import numpy as np
@@ -145,6 +146,7 @@ from Bio.Seq import Seq
 ```
 
 - Let's check how a data frame looks in Jupyter.
+
 ```python
 df = pd.DataFrame({
     "sample_id": [f"S{i:03d}" for i in range(1, 6)],
@@ -156,6 +158,8 @@ df = pd.DataFrame({
 df
 ```
 
+- The `Biopython` `Bio.Seq` module provides the `Seq` object, which provides a number of string like methods:
+
 ```python
 from Bio.Seq import Seq
 seq = Seq("ATGGCCATTGTAATGGGCCGCTGAAAGGGTGCCCGATAG")
@@ -163,6 +167,8 @@ print("DNA seq:            ", seq)
 print("Reverse complement: ", seq.reverse_complement())
 print("Protein (translate):", seq.translate())
 ```
+
+
 
 ## JupyterLab
 
@@ -172,12 +178,82 @@ Do you see a button in the top right of the Notebook that says `JupyterLab`? Let
 
 ### Advantages of Using **JupyterLab** Over the Classic **Notebook**
 
--  **Multi-Document Interface** – Work with multiple notebooks and files side by side.
--. **IDE-Like Features** – Offers drag-and-drop, command palette, and split views.
--. **Better File Management** – Edit and view various file types in one place.
--. **Extension Support** – Easily add tools like Git or variable inspectors.
--. **Modern Interface** – More intuitive and efficient for complex workflows.
--. **Enhanced Outputs** – View and compare multiple results simultaneously.
+- **Multi-Document Interface** – Work with multiple notebooks and files side by side.
+- **IDE-Like Features** – Offers drag-and-drop, command palette, and split views.
+- **Better File Management** – Edit and view various file types in one place.
+- **Extension Support** – Easily add tools like Git or variable inspectors.
+- **Modern Interface** – More intuitive and efficient for complex workflows.
+- **Enhanced Outputs** – View and compare multiple results simultaneously.
 
 
-## Exercise
+# Using VS Code
+
+It is also possible to run **Jupyter Notebooks** using **VS Code** on the HPC. This functionality is given by the **Jupyter Extension**, which is available with OnDemand. Some advantages to **Jupyter Notebook**:
+
+- Full code editor that can open/run notebooks and plain `.py` scripts in an “interactive” notebook view.
+- Strong **debugging** for notebooks and scripts (breakpoints in cells, variable views).
+- `VS Code` makes switching interpreters across the whole workspace convenient.
+
+
+To try **VS Code**, and check the interactive features these notebooks can provide, we are going to copy some files from this `GitHub` repo.
+
+1. Create a `VS Code` interactive session on OnDemand.
+
+>[!TIP]
+You can follow the instructions [from the first workshop](https://github.com/vari-bbc/bioinfo_workshop_2025/wiki/Workshop-1A-%E2%80%90-Advanced-Tool-Tips-and-Tricks). Use the same settings as shown.
+
+- **Working Directory:** leave empty.
+- **Partition:** `workshop,short`
+- **Runtime:** 2 (hours)
+
+2. Open a new terminal.
+3. Load the python module we have used thus far:
+
+``` bash
+module load bbc2/python3/python-3.13.7_for_jupyter
+```
+
+4. Create a new `venv` virtual environment following the steps used in [Environments](#Environments). Let's change the name of the folder and add a 2 at the end:
+
+```bash
+python -m venv .venv_workshop2
+```
+
+<details>
+<summary>Click here for the rest of the instructions</summary>
+<pre> # activate de environment <br> source .venv_workshop/bin/activate<br> </pre>
+</details>
+
+5. Clone the repo using `git`. This will copy all the files into your home directory.
+
+```
+git clone https://github.com/vari-bbc/bioinfo_workshop_2025.git
+```
+
+Look for the `requirments_workshop.txt` file. This file has a list of all packages we want to install with `pip`. 
+
+6. Check what version of `pip` is activate. Install the dependencies with `pip`. 
+
+```bash
+pip install -r requirements.txt
+```
+
+7. Install the kernel:
+
+```bash
+python -m ipykernel install --user --name=workshop2 --display-name "Python (workshop2)"
+```
+
+8. Now open the `nb_workshop2.ipynb` notebook and select the select kernel.
+
+## References
+
+- Project Jupyter: https://jupyter.org/
+- JupyterLab docs: https://jupyterlab.readthedocs.io/en/stable/
+- Classic Notebook docs: https://jupyter-notebook.readthedocs.io/en/stable/
+- ipykernel (kernels in Jupyter): https://ipython.readthedocs.io/en/stable/install/kernel_install.html
+- Jupyter directories (`jupyter --paths`): https://jupyter.readthedocs.io/en/latest/use/jupyter-directories.html
+- Python `venv`: [https://docs.python.org/3/library/venv.html](https://docs.python.org/3/library/venv.html?utm_source=chatgpt.com)
+- Conda envs: https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html
+- Biopython: https://biopython.org/
+- Open OnDemand docs: https://osc.github.io/ood-documentation/latest/
