@@ -82,7 +82,7 @@ rule all:
 Copy the rule below into Snakefile.
 
 > [!TIP]
-> Note how the braces for the awk command have to be escaped by enclosing them in a second pair of braces. 
+> Note how the braces for the awk command have to be escaped by enclosing them in a second pair of braces. This tells Snakemake not to try substitute the contents enclosed by the braces.
 
 > [!IMPORTANT] 
 > The order in which rules are written in `Snakefile` does not matter, except that `rule all` must **ALWAYS** be the first rule.
@@ -122,7 +122,7 @@ Run the workflow with `snakemake --cores 2`.
 - When code (checksum of code in 'run:' or 'shell:'; script modification time if using 'script:') or parameters inside rules have changed. Test this by adding an extra new line in the `shell:` code block in `rule count_letters`. Run `snakemake -np` to see which jobs have been triggered to rerun.
 
 > [!TIP]
-> When in doubt, I recommend rerunning from the beginning by removing all results.
+> When in doubt, I recommend rerunning the workflow from the beginning by removing all results.
 
 # 6. Use a samplesheet instead of hardcoding the words into a list
 
