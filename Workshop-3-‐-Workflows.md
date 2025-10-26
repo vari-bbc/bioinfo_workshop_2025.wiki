@@ -142,6 +142,38 @@ Run the workflow with `snakemake --cores 2`.
 
 **7. MAKE A DAG VISUALIZATION.**
 
+At this point, your `Snakefile` should look like below.
+
+```
+rule all:
+    input:
+        "results/sum_letter_counts/summed.txt"
+
+rule count_letters:
+    input:
+    output:
+        "results/count_letters/{word}.txt"
+    shell:
+        """
+        printf "{wildcards.word}" | wc -c > {output}
+
+        """
+
+rule sum_letter_counts:
+    input:
+        expand("results/count_letters/{prefix}.txt", prefix=["michigan","science","medical","workflows","easy"])
+    output:
+        "results/sum_letter_counts/summed.txt"
+    shell:
+        """
+        cat {input} | awk '{{sum += $1}} END {{print "Total:", sum}}' > {output}
+
+        """
+```
+
+Snakemake allows us to make a figure representing the rule dependencies in the workflow. Run `snakemake --rulegraph | dot -Tpng > rulegraph.png`. Open `rulegraph.png` and it should look like below.
+
+<img width="153" height="251" alt="rulegraph" src="https://github.com/user-attachments/assets/979dc174-c734-402b-aa87-1f7a1ca2f4ca" />
 
 
 # II. Using a Snakemake workflow that runs jobs using SLURM
