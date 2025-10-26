@@ -66,7 +66,7 @@ rule all:
         "results/count_letters/easy.txt"
 ```
 
-5. For readability, we can actually simplify what we wrote in 4. by using the Snakemake function, `expand`, as shown below. Do another dry run to confirm that the workflow is the same as 4. Actually run the workflow with `snakemake --cores 2`. Check the `results` to confirm that the workflow worked as expected.
+6. For readability, we can actually simplify what we wrote in 4. by using the Snakemake function, `expand`, as shown below. Do another dry run to confirm that the workflow is the same as 4. Actually run the workflow with `snakemake --cores 2`. Check the `results` to confirm that the workflow worked as expected.
 
 ```
 rule all:
