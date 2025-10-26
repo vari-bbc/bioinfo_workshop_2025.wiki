@@ -180,7 +180,12 @@ Snakemake allows us to make a figure representing the rule dependencies in the w
 
 In [Section I](#I.-A-workflow-to-count-the-number-of-letters-in-a-word), we demonstrated the core concepts underlying a Snakemake workflow, such as tracking the provenance of results and automated organization of workflow steps to produce desired final results. In this section, we will download and interact with a ready-built Snakemake workflow to showcase some other highly useful Snakemake features.
 
-
+- Automated submission of SLURM jobs.
+- automatic benchmarking of runtime and cpu time.
+- organization of output logs of each job.
+- use of BBC template to make it easier to make new workflows.
+- specification of software environments via environment modules or conda or singularity.
+- Running Rscript and Python scripts.
 
 
 
