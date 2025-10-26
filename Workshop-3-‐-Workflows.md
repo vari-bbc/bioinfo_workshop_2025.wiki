@@ -106,6 +106,8 @@ Run the workflow with `snakemake --cores 2`.
 # 5. When does Snakemake run (or rerun) jobs?
 
 - When 'targets' specified in `rule all` are missing. We have shown this above already when we reran the workflow by deleting the `results` folder created by a previous run.
-- When the modification times of input are later than that of output.
-- When code or parameters inside rules have changed.
+- When the modification time of an input file is later than that of output files AND the contents of that input file have changed. Test this by changing the modification time of one of the output files of `rule count_letters`, by running `touch results/count_letters/michigan.txt`. Confirm that no reruns were triggered by doing a dry run: `snakemake -np`. Now open `results/count_letters/michigan.txt` in your editor and replace the number with a different one, and see what jobs get triggered when you do another dry run. **This underscores the need to be very careful to avoid making unintentional changes to your results files.**
+- When code (checksum of code in 'run:' or 'shell:'; script modification time if using 'script:') or parameters inside rules have changed. Test this by adding an extra new line in the `shell:` code block in `rule count_letters`. Run `snakemake -np` to see which jobs have been triggered to rerun.
+
+**When in doubt, I recommend rerunning from the beginning by removing all results.**
 
