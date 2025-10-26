@@ -111,5 +111,9 @@ Run the workflow with `snakemake --cores 2`.
 
 **When in doubt, I recommend rerunning from the beginning by removing all results.**
 
-# 6. Using a Snakemake workflow that runs jobs using SLURM
+# 6. Use a samplesheet instead of hardcoding the words into a list
+
+# 7. Make a DAG visualization.
+
+# 8. Using a Snakemake workflow that runs jobs using SLURM
 
