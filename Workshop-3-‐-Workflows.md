@@ -75,7 +75,35 @@ rule all:
 
 ```
 
-# 4. When does Snakemake run (or rerun) jobs?
+# 4. Let's add another rule to Snakefile
+
+Copy the rule below into Snakefile. The order in which rules are written in `Snakefile` does not matter, except that `rule all` must **ALWAYS** be the first rule.
+
+```
+rule sum_letter_counts:
+    input:
+        expand("results/count_letters/{prefix}.txt", prefix=["michigan","science","medical","workflows","easy"])
+    output:
+        "results/sum_letter_counts/summed.txt"
+    shell:
+        """
+        cat {input} | awk '{{sum += $1}} END {{print "Total:", sum}}' > {output}
+
+        """
+```
+
+To tell Snakemake to run this new rule, we must designate it as a target by including its output in `rule all`. Note that we do not have to specify the output of `rule count_letters` in `rule all` anymore (though it is not harmful to leave them in `rule all`); Snakemake 'knows' that the output of `rule count_letters` are required for `rule sum_letter_counts`. Modify `rule all` as follows.
+
+```
+rule all:
+    input: 
+        "results/sum_letter_counts/summed.txt"
+
+```
+
+Run the workflow with `snakemake --cores 2`.
+
+# 5. When does Snakemake run (or rerun) jobs?
 
 - When 'targets' specified in `rule all` are missing. We have shown this above already when we reran the workflow by deleting the `results` folder created by a previous run.
 - When the modification times of input are later than that of output.
