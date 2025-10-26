@@ -75,3 +75,9 @@ rule all:
 
 ```
 
+# 4. When does Snakemake run (or rerun) jobs?
+
+- When 'targets' specified in `rule all` are missing. We have shown this above already when we reran the workflow by deleting the `results` folder created by a previous run.
+- When the modification times of input are later than that of output.
+- When code or parameters inside rules have changed.
+
