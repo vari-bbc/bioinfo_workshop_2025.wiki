@@ -12,7 +12,11 @@ Workshop 3 – Running time/resource-intensive R or Python code as scripts/SLURM
 
 # Let's make a real Snakemake workflow
 
-Copy the code below into a new file and name it `Snakefile`. Run `module load bbc2/snakemake/snakemake-9.13.2`, then `snakemake -np`.
+1. Copy the code below into a new file and name it `Snakefile`.
+2. Run `module load bbc2/snakemake/snakemake-9.13.2`. Confirm `snakemake` is loaded by running `snakemake -h`.
+3. Snakemake dry runs allow you to see what jobs will be run without making any changes. Run `snakemake -np`.
+4. Now let's run the workflow for real. Run `snakemake --cores 2`. The `--cores` arguments specifies the maximum number of jobs to run at a time.
+5. After the workflow is done, check the results in `results/count_letters/michigan.txt`.
 
 ```
 rule all:
@@ -29,3 +33,44 @@ rule count_letters:
 
         """
 ```
+
+# Wildcards make rules generalizable to different input files and parameters
+
+Let's rewrite `rule count_letters` to allow it to count any word.
+
+```
+rule count_letters:
+    input:
+    output:
+        "results/count_letters/{word}.txt"
+    shell:
+        """
+        printf "{wildcards.word}" | wc -c > {output}
+
+        """
+```
+
+1. Remove the previous results with `rm -r results`.
+2. Run the rewritten workflow with `snakemake --cores 2` as before.
+3. Confirm that the results are the same as the hard-coded version before.
+4. Add more targets in `rule all` to make the workflow count other words. Check that everything works by running `snakemake -np`.
+
+```
+rule all:
+    input:
+        "results/count_letters/michigan.txt",
+        "results/count_letters/science.txt",
+        "results/count_letters/medical.txt",
+        "results/count_letters/workflows.txt",
+        "results/count_letters/easy.txt"
+```
+
+5. For readability, we can actually simplify what we wrote in 4. by using the Snakemake functions, `expand`. Do another dry run to confirm that the workflow is the same as 4. Actually run the workflow with `snakemake --cores 2`. Check the `results` to confirm that the workflow worked as expected.
+
+```
+rule all:
+    input:
+        expand("results/count_letters/{word}.txt", word=["michigan","science","medical","workflows","easy"])
+
+```
+
