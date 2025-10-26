@@ -14,6 +14,8 @@ Workshop 3 – Running time/resource-intensive R or Python code as scripts/SLURM
 
 <img width="600" height="300" alt="Picture2" src="https://github.com/user-attachments/assets/0bf4f661-fce9-43ea-b13e-bf838da4b4a3" />
 
+---
+
 **2. LET'S MAKE A SNAKEMAKE WORKFLOW.**
 
 1. Copy the code below into a new file and name it `Snakefile`.
@@ -38,6 +40,8 @@ rule count_letters:
 3. Snakemake dry runs allow you to see what jobs will be run without making any changes. Run `snakemake -np`.
 4. Now let's run the workflow for real. Run `snakemake --cores 2`. The `--cores` arguments specifies the maximum number of jobs to run at a time.
 5. After the workflow is done, check the results in `results/count_letters/michigan.txt`.
+
+---
 
 **3. WILDCARDS MAKE RULES GENERALIZABLE TO DIFFERENT INPUT FILES AND PARAMETERS.**
 
@@ -79,6 +83,8 @@ rule all:
 
 ```
 
+---
+
 **4. LET'S ADD ANOTHER RULE TO THE SNAKEFILE.**
 
 Copy the rule below into Snakefile.
@@ -113,6 +119,8 @@ rule all:
 
 Run the workflow with `snakemake --cores 2`.
 
+---
+
 **5. WHEN DOES SNAKEMAKE RUN (OR RERUN) JOBS?**
 
 - When 'targets' specified in `rule all` are missing. We have shown this above already when we reran the workflow by deleting the `results` folder created by a previous run.
@@ -126,9 +134,17 @@ Run the workflow with `snakemake --cores 2`.
 > [!TIP]
 > When in doubt, I recommend rerunning the workflow from the beginning by removing all results.
 
+---
+
 **6. USE A SAMPLESHEET INSTEAD OF HARD-CODING THE WORDS INTO THE WORKFLOW.**
+
+---
 
 **7. MAKE A DAG VISUALIZATION.**
 
+---
+
 **8. USING A SNAKEMAKE WORKFLOW THAT RUNS JOBS USING SLURM.**
+
+---
 
