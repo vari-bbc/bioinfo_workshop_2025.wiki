@@ -1,6 +1,8 @@
 Workshop 3 – Running time/resource-intensive R or Python code as scripts/SLURM jobs. Parallelizing (for example to test multiple parameters or run the same thing for multiple datasets) using job arrays, or workflow managers like Snakemake and Nextflow.
 
-# 1. Rules are the building blocks of Snakemake
+# I. A workflow to count the number of letters in a word
+
+**1. RULES ARE THE BUILDING BLOCKS OF SNAKEMAKE.**
 
 > [!IMPORTANT]
 > Each rule has specific input and output, which allows sequences of rules to be specified implicitly.
@@ -12,7 +14,7 @@ Workshop 3 – Running time/resource-intensive R or Python code as scripts/SLURM
 
 <img width="600" height="300" alt="Picture2" src="https://github.com/user-attachments/assets/0bf4f661-fce9-43ea-b13e-bf838da4b4a3" />
 
-# 2. Let's make a real Snakemake workflow
+**2. LET'S MAKE A SNAKEMAKE WORKFLOW.**
 
 1. Copy the code below into a new file and name it `Snakefile`.
 
@@ -37,7 +39,7 @@ rule count_letters:
 4. Now let's run the workflow for real. Run `snakemake --cores 2`. The `--cores` arguments specifies the maximum number of jobs to run at a time.
 5. After the workflow is done, check the results in `results/count_letters/michigan.txt`.
 
-# 3. Wildcards make rules generalizable to different input files and parameters
+**3. WILDCARDS MAKE RULES GENERALIZABLE TO DIFFERENT INPUT FILES AND PARAMETERS.**
 
 1. Let's rewrite `rule count_letters` to allow it to count any word. Edit `rule count_letters` to the following.
 
@@ -77,7 +79,7 @@ rule all:
 
 ```
 
-# 4. Let's add another rule to Snakefile
+**4. LET'S ADD ANOTHER RULE TO THE SNAKEFILE.**
 
 Copy the rule below into Snakefile.
 
@@ -111,7 +113,7 @@ rule all:
 
 Run the workflow with `snakemake --cores 2`.
 
-# 5. When does Snakemake run (or rerun) jobs?
+**5. WHEN DOES SNAKEMAKE RUN (OR RERUN) JOBS?**
 
 - When 'targets' specified in `rule all` are missing. We have shown this above already when we reran the workflow by deleting the `results` folder created by a previous run.
 - When the modification time of an input file is later than that of output files AND the contents of that input file have changed. Test this by changing the modification time of one of the output files of `rule count_letters`, by running `touch results/count_letters/michigan.txt`. Confirm that no reruns were triggered by doing a dry run: `snakemake -np`. Now open `results/count_letters/michigan.txt` in your editor and replace the number with a different one, and see what jobs get triggered when you do another dry run.
@@ -124,9 +126,9 @@ Run the workflow with `snakemake --cores 2`.
 > [!TIP]
 > When in doubt, I recommend rerunning the workflow from the beginning by removing all results.
 
-# 6. Use a samplesheet instead of hardcoding the words into a list
+**6. USE A SAMPLESHEET INSTEAD OF HARD-CODING THE WORDS INTO THE WORKFLOW.**
 
-# 7. Make a DAG visualization.
+**7. MAKE A DAG VISUALIZATION.**
 
-# 8. Using a Snakemake workflow that runs jobs using SLURM
+**8. USING A SNAKEMAKE WORKFLOW THAT RUNS JOBS USING SLURM.**
 
