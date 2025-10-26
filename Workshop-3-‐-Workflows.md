@@ -1,6 +1,6 @@
 Workshop 3 – Running time/resource-intensive R or Python code as scripts/SLURM jobs. Parallelizing (for example to test multiple parameters or run the same thing for multiple datasets) using job arrays, or workflow managers like Snakemake and Nextflow.
 
-# Rules are the building blocks of Snakemake
+# 1. Rules are the building blocks of Snakemake
 
 **Each rule has specific input and output, which allows sequences of rules to be specified implicitly.**
 
@@ -10,7 +10,7 @@ Workshop 3 – Running time/resource-intensive R or Python code as scripts/SLURM
 
 <img width="600" height="300" alt="Picture2" src="https://github.com/user-attachments/assets/0bf4f661-fce9-43ea-b13e-bf838da4b4a3" />
 
-# Let's make a real Snakemake workflow
+# 2. Let's make a real Snakemake workflow
 
 1. Copy the code below into a new file and name it `Snakefile`.
 
@@ -35,7 +35,7 @@ rule count_letters:
 4. Now let's run the workflow for real. Run `snakemake --cores 2`. The `--cores` arguments specifies the maximum number of jobs to run at a time.
 5. After the workflow is done, check the results in `results/count_letters/michigan.txt`.
 
-# Wildcards make rules generalizable to different input files and parameters
+# 3. Wildcards make rules generalizable to different input files and parameters
 
 1. Let's rewrite `rule count_letters` to allow it to count any word. Edit `rule count_letters` to the following.
 
