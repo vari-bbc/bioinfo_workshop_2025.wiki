@@ -77,7 +77,7 @@ rule all:
 
 # 4. Let's add another rule to Snakefile
 
-Copy the rule below into Snakefile. The order in which rules are written in `Snakefile` does not matter, except that `rule all` must **ALWAYS** be the first rule.
+Copy the rule below into Snakefile; note how the braces for the awk command have to be escaped by enclosing them in a second pair of braces. The order in which rules are written in `Snakefile` does not matter, except that `rule all` must **ALWAYS** be the first rule.
 
 ```
 rule sum_letter_counts:
