@@ -144,7 +144,7 @@ Run the workflow with `snakemake --cores 2`.
 
 ---
 
-**8. USING A SNAKEMAKE WORKFLOW THAT RUNS JOBS USING SLURM.**
+# II. Using a Snakemake workflow that runs jobs using SLURM.
 
----
+
 
