@@ -2,11 +2,13 @@ Workshop 3 – Running time/resource-intensive R or Python code as scripts/SLURM
 
 # 1. Rules are the building blocks of Snakemake
 
-**Each rule has specific input and output, which allows sequences of rules to be specified implicitly.**
+> [!IMPORTANT]
+> Each rule has specific input and output, which allows sequences of rules to be specified implicitly.
 
 <img width="300" height="300" alt="Picture1" src="https://github.com/user-attachments/assets/f3b58d7f-2e30-4646-9308-6cd5e82d0e26" />
 
-**"Rule all" specifies the desired targets. Snakemake looks at the input and output of all available rules to determine the sequence of rules to run in order to create the targets.**
+> [!IMPORTANT]
+> "Rule all" specifies the desired targets. Snakemake looks at the input and output of all available rules to determine the sequence of rules to run in order to create the targets.
 
 <img width="600" height="300" alt="Picture2" src="https://github.com/user-attachments/assets/0bf4f661-fce9-43ea-b13e-bf838da4b4a3" />
 
@@ -77,7 +79,13 @@ rule all:
 
 # 4. Let's add another rule to Snakefile
 
-Copy the rule below into Snakefile; note how the braces for the awk command have to be escaped by enclosing them in a second pair of braces. The order in which rules are written in `Snakefile` does not matter, except that `rule all` must **ALWAYS** be the first rule.
+Copy the rule below into Snakefile.
+
+> [!TIP]
+> Note how the braces for the awk command have to be escaped by enclosing them in a second pair of braces. 
+
+> [!IMPORTANT] 
+> The order in which rules are written in `Snakefile` does not matter, except that `rule all` must **ALWAYS** be the first rule.
 
 ```
 rule sum_letter_counts:
@@ -106,10 +114,15 @@ Run the workflow with `snakemake --cores 2`.
 # 5. When does Snakemake run (or rerun) jobs?
 
 - When 'targets' specified in `rule all` are missing. We have shown this above already when we reran the workflow by deleting the `results` folder created by a previous run.
-- When the modification time of an input file is later than that of output files AND the contents of that input file have changed. Test this by changing the modification time of one of the output files of `rule count_letters`, by running `touch results/count_letters/michigan.txt`. Confirm that no reruns were triggered by doing a dry run: `snakemake -np`. Now open `results/count_letters/michigan.txt` in your editor and replace the number with a different one, and see what jobs get triggered when you do another dry run. **This underscores the need to be very careful to avoid making unintentional changes to your results files.**
+- When the modification time of an input file is later than that of output files AND the contents of that input file have changed. Test this by changing the modification time of one of the output files of `rule count_letters`, by running `touch results/count_letters/michigan.txt`. Confirm that no reruns were triggered by doing a dry run: `snakemake -np`. Now open `results/count_letters/michigan.txt` in your editor and replace the number with a different one, and see what jobs get triggered when you do another dry run.
+
+> [!WARNING]
+> Be very careful to avoid making unintentional changes to your results files.
+
 - When code (checksum of code in 'run:' or 'shell:'; script modification time if using 'script:') or parameters inside rules have changed. Test this by adding an extra new line in the `shell:` code block in `rule count_letters`. Run `snakemake -np` to see which jobs have been triggered to rerun.
 
-**When in doubt, I recommend rerunning from the beginning by removing all results.**
+> [!TIP]
+> When in doubt, I recommend rerunning from the beginning by removing all results.
 
 # 6. Use a samplesheet instead of hardcoding the words into a list
 
