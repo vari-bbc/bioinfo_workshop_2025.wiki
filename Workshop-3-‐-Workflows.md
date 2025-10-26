@@ -142,9 +142,9 @@ Run the workflow with `snakemake --cores 2`.
 
 **7. MAKE A DAG VISUALIZATION.**
 
----
 
-# II. Using a Snakemake workflow that runs jobs using SLURM.
+
+# II. Using a Snakemake workflow that runs jobs using SLURM
 
 
 
