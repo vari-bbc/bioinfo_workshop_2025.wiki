@@ -138,6 +138,36 @@ Run the workflow with `snakemake --cores 2`.
 
 **6. USE A SAMPLESHEET INSTEAD OF HARD-CODING THE WORDS INTO THE WORKFLOW.**
 
+Write all your words into a text file, one word per line, and naming the column 'word'. Save the file as `words.csv`. Make sure this file is in the same folder as your `Snakefile`.
+
+```
+word
+michigan
+science
+medical
+workflows
+easy
+```
+
+Add the following code to the top of your `Snakefile` to read in `words.csv` created above as a [Pandas](https://pandas.pydata.org/docs/user_guide/index.html#user-guide) dataframe.
+
+```
+import pandas as pd
+
+words = pd.read_csv("words.csv", dtype={"word": str})
+
+print(words['word'])
+```
+
+Finally, we replace the hard-coded list of words with the 'word' column from the 'words' dataframe.
+
+```
+
+
+```
+
+As always, ensure your workflow is working properly by doing a dry run with `snakemake -np`.
+
 ---
 
 **7. MAKE A DAG VISUALIZATION.**
