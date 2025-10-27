@@ -242,11 +242,17 @@ git clone https://github.com/vari-bbc/snakemake_template.git
 
 ---
 
-**2. .**
+**2. AS ALWAYS, DO A DRY RUN TO SEE WHAT THE WORKFLOW DOES.**
 
+```
+snakemake -np
+```
 
+---
 
+**3. .**
 
+---
 
 # III. Useful features we didn't have time to cover
 
