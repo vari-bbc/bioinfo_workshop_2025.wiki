@@ -216,4 +216,9 @@ In [Section I](#I.-A-workflow-to-count-the-number-of-letters-in-a-word), we demo
 - Specification of software environments via environment modules or conda or singularity.
 
 
+```
+git clone https://github.com/vari-bbc/snakemake_template.git
+```
+
+
 
