@@ -222,6 +222,8 @@ In [Section I](#I.-A-workflow-to-count-the-number-of-letters-in-a-word), we demo
 git clone https://github.com/vari-bbc/snakemake_template.git
 ```
 
+ADD INFO ABOUT HOW TO RUN THE TEMPLATE AND EXPLAIN THE DIFFERENT COMPONENTS IN THE CONTEXT OF THE FEATURES MENTIONED ABOVE.
+
 # III. Other useful features we didn't have time to cover
 
 - Using Snakemake to run time or compute-intensive R or Python scripts.
