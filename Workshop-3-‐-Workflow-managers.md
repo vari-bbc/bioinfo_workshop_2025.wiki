@@ -250,7 +250,19 @@ snakemake -np
 
 ---
 
-**3. .**
+**3. ACTUALLY RUN THE WORKFLOW.**
+
+Previously, we have always run our workflows in a single session. Here, we utilize the SLURM framework implemented in the HPC at VAI. To understand how this works, let's take a look at `bin/run_snake.slurm` and `profile/generic_slurm/config.v9+.yaml`.
+
+```
+head -n999 bin/run_snake.slurm profile/generic_slurm/config.v9+.yaml
+```
+
+To run the workflow, use the following command. Recall that the 'workshop' partition is a temporary SLURM partition that will be disabled after the workshop. In normal use, try `-p long` or leaving out `-p` entirely.
+
+```
+sbatch -p workshop bin/run_snake.slurm
+```
 
 ---
 
