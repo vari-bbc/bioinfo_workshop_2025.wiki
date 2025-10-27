@@ -24,7 +24,7 @@ In this section, we will demonstrate the core concepts of Snakemake using a very
 
 **2. LET'S MAKE A SNAKEMAKE WORKFLOW.**
 
-1. Copy the code below into a new file and name it `Snakefile`.
+a. Copy the code below into a new file and name it `Snakefile`.
 
 ```
 rule all:
@@ -42,20 +42,20 @@ rule count_letters:
         """
 ```
 
-2. Run `module load bbc2/snakemake/snakemake-9.13.2`. Confirm `snakemake` is loaded by running `snakemake -h`.
-3. Snakemake dry runs allow you to see what jobs will be run without making any changes. Run `snakemake -np`.
+b. Run `module load bbc2/snakemake/snakemake-9.13.2`. Confirm `snakemake` is loaded by running `snakemake -h`.
+c. Snakemake dry runs allow you to see what jobs will be run without making any changes. Run `snakemake -np`.
 
 >[!IMPORTANT]
 > `snakemake -n` does a dry run of the workflow, which means Snakemake shows you what will be run without actually running anything. Adding the '-p' option makes Snakemake also print out the commands that will be run for each job. Dry runs are extremely useful for verifying that any code changes to a Snakemake workflow do what you want them to do. Remember the command `snakemake -np` well!
 
-4. Now let's run the workflow for real. Run `snakemake --cores 2`. The `--cores` arguments specifies the maximum number of jobs to run at a time.
-5. After the workflow is done, check the results in `results/count_letters/michigan.txt`.
+d. Now let's run the workflow for real. Run `snakemake --cores 2`. The `--cores` arguments specifies the maximum number of jobs to run at a time.
+e. After the workflow is done, check the results in `results/count_letters/michigan.txt`.
 
 ---
 
 **3. WILDCARDS MAKE RULES GENERALIZABLE TO DIFFERENT INPUT FILES AND PARAMETERS.**
 
-1. Let's rewrite `rule count_letters` to allow it to count any word. Edit `rule count_letters` to the following.
+a. Let's rewrite `rule count_letters` to allow it to count any word. Edit `rule count_letters` to the following.
 
 ```
 rule count_letters:
@@ -69,10 +69,10 @@ rule count_letters:
         """
 ```
 
-2. Remove the previous results with `rm -r results`.
-3. Run the rewritten workflow with `snakemake --cores 2` as before.
-4. Confirm that the results are the same as the hard-coded version before.
-5. Edit `rule all` to add more targets to make the workflow count other words. Check that everything works by running `snakemake -np`.
+b. Remove the previous results with `rm -r results`.
+c. Run the rewritten workflow with `snakemake --cores 2` as before.
+d. Confirm that the results are the same as the hard-coded version before.
+e. Edit `rule all` to add more targets to make the workflow count other words. Check that everything works by running `snakemake -np`.
 
 ```
 rule all:
@@ -84,7 +84,7 @@ rule all:
         "results/count_letters/easy.txt"
 ```
 
-6. For readability, we can actually simplify what we wrote in 4. by using the Snakemake function, `expand`, as shown below. Do another dry run to confirm that the workflow is the same as 4. Actually run the workflow with `snakemake --cores 2`. Check the `results` to confirm that the workflow worked as expected.
+f. For readability, we can actually simplify what we wrote in 4. by using the Snakemake function, `expand`, as shown below. Do another dry run to confirm that the workflow is the same as 4. Actually run the workflow with `snakemake --cores 2`. Check the `results` to confirm that the workflow worked as expected.
 
 ```
 rule all:
