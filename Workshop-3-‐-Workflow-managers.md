@@ -257,7 +257,7 @@ A config file allows users to control specific settings for the workflow.
 cat config/config.yaml
 ```
 
-In Snakemake, config files are read in using the `config:` directive.
+In Snakemake, config files are read in using the `configfile:` directive.
 
 ```
 grep 'config' workflow/Snakefile
