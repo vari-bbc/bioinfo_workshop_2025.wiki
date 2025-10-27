@@ -250,7 +250,7 @@ snakemake -np
 
 ---
 
-**2. USING A CONFIG FILE.**
+**3. USING A CONFIG FILE.**
 
 A config file allows users to control specific settings for the workflow. In Snakemake, config files are read in using the `config:` directive. Subsequently, config settings can be accessed in the workflow using `config["item_id"]`.
 
@@ -261,7 +261,7 @@ head config/config.yaml
 
 ---
 
-**3. LOOK AT THE SAMPLESHEET**
+**4. LOOK AT THE SAMPLESHEET**
 
 ```
 column -ts $'\t' config/samples.tsv
@@ -269,7 +269,7 @@ column -ts $'\t' config/samples.tsv
 
 ---
 
-**3. A NEW WAY TO ORGANIZE RULES**
+**5. A NEW WAY TO ORGANIZE RULES**
 
 ```
 grep 'include' workflow/Snakefile
@@ -278,7 +278,7 @@ cat workflow/rules/helloworld.smk
 
 ---
 
-**3. LOOK AT SOME NEW RULE DIRECTIVES**
+**6. LOOK AT SOME NEW RULE DIRECTIVES**
 
 ```
 grep -A 31 'rule fastqc' workflow/rules/qc.smk
@@ -286,7 +286,7 @@ grep -A 31 'rule fastqc' workflow/rules/qc.smk
 
 ---
 
-**3. ACTUALLY RUN THE WORKFLOW.**
+**7. ACTUALLY RUN THE WORKFLOW.**
 
 Previously, we have always run our workflows in a single session. Here, we utilize the SLURM framework implemented in the HPC at VAI. To understand how this works, let's take a look at `bin/run_snake.slurm` and `profile/generic_slurm/config.v9+.yaml`.
 
@@ -302,7 +302,7 @@ sbatch -p workshop bin/run_snake.slurm
 
 ---
 
-**4. CHECK THAT THE WORKFLOW RAN SUCCESSFULLY.**
+**8. CHECK THAT THE WORKFLOW RAN SUCCESSFULLY.**
 
 ```
 tail snake_workflow.e
@@ -310,7 +310,7 @@ tail snake_workflow.e
 
 ---
 
-**5. LOOK AT THE RESULTS FOLDER.**
+**9. LOOK AT THE RESULTS FOLDER.**
 
 ```
 ls results
@@ -319,7 +319,7 @@ head -n 999 results/helloworld*/helloworld.txt
 
 ---
 
-**6. LOOK AT THE BENCHMARKS.**
+**10. LOOK AT THE BENCHMARKS.**
 
 ```
 column -ts $'\t' benchmarks/multiqc/multiqc.txt
@@ -329,7 +329,7 @@ See [here](https://snakemake.readthedocs.io/en/stable/snakefiles/rules.html#benc
 
 ---
 
-**7. LOOK AT THE LOGS.**
+**11. LOOK AT THE LOGS.**
 
 Look at the logs for the workflow commands themselves.
 
