@@ -258,6 +258,14 @@ column -ts $'\t' config/samples.tsv
 
 ---
 
+**3. LOOK AT SOME NEW RULE DIRECTIVES**
+
+```
+grep -A 31 'rule fastqc' workflow/rules/qc.smk
+```
+
+---
+
 **3. ACTUALLY RUN THE WORKFLOW.**
 
 Previously, we have always run our workflows in a single session. Here, we utilize the SLURM framework implemented in the HPC at VAI. To understand how this works, let's take a look at `bin/run_snake.slurm` and `profile/generic_slurm/config.v9+.yaml`.
