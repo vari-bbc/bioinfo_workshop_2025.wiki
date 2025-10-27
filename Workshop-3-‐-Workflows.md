@@ -213,7 +213,7 @@ In [Section I](#I.-A-workflow-to-count-the-number-of-letters-in-a-word), we demo
 - Automated submission of SLURM jobs.
 - Automatic benchmarking of runtime and CPU time.
 - Organization of output logs of each job.
-- Specification of software environments via environment modules or conda or singularity.
+- Specification of software environments via environment modules or conda or singularity; using Snakemake profiles to choose which platform to use.
 
 > [!WARNING]
 > If you wish to use conda environments, it is recommended to install Snakemake in a conda environment instead of using the BBC's Snakemake environment module.
