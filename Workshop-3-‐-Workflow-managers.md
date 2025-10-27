@@ -250,6 +250,12 @@ snakemake -np
 
 ---
 
+**3. LOOK AT THE SAMPLESHEET?**
+
+```
+column -ts $'\t' config/samples.tsv
+```
+
 **3. ACTUALLY RUN THE WORKFLOW.**
 
 Previously, we have always run our workflows in a single session. Here, we utilize the SLURM framework implemented in the HPC at VAI. To understand how this works, let's take a look at `bin/run_snake.slurm` and `profile/generic_slurm/config.v9+.yaml`.
@@ -268,21 +274,45 @@ sbatch -p workshop bin/run_snake.slurm
 
 **4. CHECK THAT THE WORKFLOW RAN SUCCESSFULLY.**
 
+```
+tail snake_workflow.e
+```
 
 ---
 
 **5. LOOK AT THE RESULTS FOLDER.**
 
+```
+ls results
+head -n 999 results/helloworld*/helloworld.txt
+```
 
 ---
 
 **6. LOOK AT THE BENCHMARKS.**
 
+```
+column -ts $'\t' benchmarks/multiqc/multiqc.txt
+```
+
+See [here](https://snakemake.readthedocs.io/en/stable/snakefiles/rules.html#benchmark-rules) for the meaning of each column.
 
 ---
 
 **7. LOOK AT THE LOGS.**
 
+Look at the logs for the workflow commands themselves.
+
+```
+cat logs/multiqc/multiqc.e
+```
+
+Look at the logs from the SLURM scheduler and from Snakemake
+
+```
+cat logs/slurm/helloworld_docker/log.e
+
+```
 
 ---
 
