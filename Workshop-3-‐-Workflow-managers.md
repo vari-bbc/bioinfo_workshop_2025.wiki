@@ -250,10 +250,30 @@ snakemake -np
 
 ---
 
+**2. USING A CONFIG FILE.**
+
+A config file allows users to control specific settings for the workflow. In Snakemake, config files are read in using the `config:` directive. Subsequently, config settings can be accessed in the workflow using `config["item_id"]`.
+
+```
+grep 'config' workflow/Snakefile
+head config/config.yaml
+```
+
+---
+
 **3. LOOK AT THE SAMPLESHEET**
 
 ```
 column -ts $'\t' config/samples.tsv
+```
+
+---
+
+**3. A NEW WAY TO ORGANIZE RULES**
+
+```
+grep 'include' workflow/Snakefile
+cat workflow/rules/helloworld.smk
 ```
 
 ---
