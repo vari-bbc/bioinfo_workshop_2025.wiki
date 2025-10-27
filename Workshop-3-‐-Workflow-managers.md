@@ -1,5 +1,7 @@
 [Snakemake](https://snakemake.readthedocs.io/en/stable/index.html) and [Nextflow](https://www.nextflow.io/docs/latest/index.html).
 
+**ADD SHORT PREAMBLE HERE**
+
 # I. A workflow to count the number of letters in a word
 
 **1. RULES ARE THE BUILDING BLOCKS OF SNAKEMAKE.**
