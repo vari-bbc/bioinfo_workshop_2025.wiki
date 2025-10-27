@@ -222,7 +222,7 @@ After confirming that your workflow looks like the above code and that a dry run
 <img width="153" height="251" alt="rulegraph" src="https://github.com/user-attachments/assets/979dc174-c734-402b-aa87-1f7a1ca2f4ca" />
 
 
-# II. Using a fully featured Snakemake workflow
+# II. Going beyond the basic Snakemake features
 
 In [Section I](#I.-A-workflow-to-count-the-number-of-letters-in-a-word), we demonstrated the core concepts underlying a Snakemake workflow, such as tracking the provenance of results and automated organization of workflow steps to produce desired final results. In this section, we will download and interact with a ready-built Snakemake workflow to showcase some other highly useful Snakemake features, including:
 
