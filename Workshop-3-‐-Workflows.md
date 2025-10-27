@@ -201,7 +201,7 @@ rule sum_letter_counts:
         """
 ```
 
-After confirming that your workflow looks like the above code and that a dry run runs as expected, use `snakemake --rulegraph | dot -Tpng > rulegraph.png` to make a figure showing the rule dependencies of the workflow. Open `rulegraph.png` and it should look like below.
+After confirming that your workflow looks like the above code and that a dry run runs as expected, use the command `snakemake --rulegraph | dot -Tpng > rulegraph.png` to make a figure showing the rule dependencies of the workflow. Open `rulegraph.png` and it should look like below.
 
 <img width="153" height="251" alt="rulegraph" src="https://github.com/user-attachments/assets/979dc174-c734-402b-aa87-1f7a1ca2f4ca" />
 
