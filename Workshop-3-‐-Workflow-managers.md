@@ -42,6 +42,10 @@ rule count_letters:
 
 2. Run `module load bbc2/snakemake/snakemake-9.13.2`. Confirm `snakemake` is loaded by running `snakemake -h`.
 3. Snakemake dry runs allow you to see what jobs will be run without making any changes. Run `snakemake -np`.
+
+>[!IMPORTANT]
+> `snakemake -n` does a dry run of the workflow, which means Snakemake shows you what will be run without actually running anything. Adding the '-p' option makes Snakemake also print out the commands that will be run for each job. Dry runs are extremely useful for verifying that any code changes to a Snakemake workflow do what you want them to do. Remember the command `snakemake -np` well!
+
 4. Now let's run the workflow for real. Run `snakemake --cores 2`. The `--cores` arguments specifies the maximum number of jobs to run at a time.
 5. After the workflow is done, check the results in `results/count_letters/michigan.txt`.
 
