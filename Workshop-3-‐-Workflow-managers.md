@@ -1,6 +1,8 @@
-[Snakemake](https://snakemake.readthedocs.io/en/stable/index.html) and [Nextflow](https://www.nextflow.io/docs/latest/index.html).
+[Snakemake](https://snakemake.readthedocs.io/en/stable/index.html) and [Nextflow](https://www.nextflow.io/docs/latest/index.html) are two popular workflow managers used in bioinformatics. Both offer a similar set of features aimed towards facilitating reproducible bioinformatic analyses and generalizing code to work for a large number of samples and/or parameters.
 
-**=== ADD SHORT PREAMBLE HERE ===**
+While Nextflow benefits greatly from the [nf-core](https://nf-co.re/) collection of community-generated workflows, we think that Snakemake is easier to learn and implement for many people, in large part because it is based on Python, a language that is already familiar to many people and is commonly thought to be highly readable. On the other hand, Nextflow seems to be more of a stand-alone framework, and is based on a lesser-known language for the Java platform, called Groovy.
+
+Ultimately, we think that learning both workflow managers can be beneficial, similar to how it is useful to know both R and Python for bioinformatic analyses. However, learning Snakemake may allow users to start building their own workflows in a relatively short amount of time. Users may find it sufficient to learn just enough Nextflow to make small tweaks to nf-core workflows, when those are needed. 
 
 # I. A workflow to count the number of letters in a word
 
