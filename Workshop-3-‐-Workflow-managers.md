@@ -250,11 +250,13 @@ snakemake -np
 
 ---
 
-**3. LOOK AT THE SAMPLESHEET?**
+**3. LOOK AT THE SAMPLESHEET**
 
 ```
 column -ts $'\t' config/samples.tsv
 ```
+
+---
 
 **3. ACTUALLY RUN THE WORKFLOW.**
 
