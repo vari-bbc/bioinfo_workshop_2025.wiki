@@ -6,6 +6,8 @@ Ultimately, we think that learning both workflow managers can be beneficial, sim
 
 # I. A workflow to count the number of letters in a word
 
+In this section, we will demonstrate the core concepts of Snakemake using a very simple workflow to count the letters in words.
+
 **1. RULES ARE THE BUILDING BLOCKS OF SNAKEMAKE.**
 
 > [!IMPORTANT]
