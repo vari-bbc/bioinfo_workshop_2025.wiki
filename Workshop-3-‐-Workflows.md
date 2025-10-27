@@ -220,5 +220,11 @@ In [Section I](#I.-A-workflow-to-count-the-number-of-letters-in-a-word), we demo
 git clone https://github.com/vari-bbc/snakemake_template.git
 ```
 
+# III. Other useful features we didn't have time to cover
+
+- Using Snakemake to run time or compute-intensive R or Python scripts.
+- Snakemake [plugins](https://snakemake.github.io/snakemake-plugin-catalog/index.html), such as for facilitating AWS jobs.
+- [Shadow rules](https://snakemake.readthedocs.io/en/v5.7.3/snakefiles/rules.html#shadow-rules) to isolate jobs from each other to prevent conflicts with intermediate files.
+- Using [checkpoints](https://snakemake.readthedocs.io/en/v5.7.3/snakefiles/rules.html#data-dependent-conditional-execution) to write workflows where the number and nature of output files are not known before running the workflow.
 
 
