@@ -215,6 +215,8 @@ In [Section I](#I.-A-workflow-to-count-the-number-of-letters-in-a-word), we demo
 - Organization of output logs of each job.
 - Specification of software environments via environment modules or conda or singularity.
 
+> [!WARNING]
+> If you wish to use conda environments, it is recommended to install Snakemake in a conda environment instead of using the BBC's Snakemake environment module.
 
 ```
 git clone https://github.com/vari-bbc/snakemake_template.git
