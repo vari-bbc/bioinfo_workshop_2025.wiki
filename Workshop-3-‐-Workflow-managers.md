@@ -234,11 +234,19 @@ In [Section I](#I.-A-workflow-to-count-the-number-of-letters-in-a-word), we demo
 > [!WARNING]
 > If you wish to use conda environments, it is recommended to install Snakemake in a conda environment instead of using the BBC's Snakemake environment module.
 
+**1. DOWNLOAD A PRE-BUILT WORKFLOW.**
+
 ```
 git clone https://github.com/vari-bbc/snakemake_template.git
 ```
 
-**=== ADD INFO ABOUT HOW TO RUN THE TEMPLATE AND EXPLAIN THE DIFFERENT COMPONENTS IN THE CONTEXT OF THE FEATURES MENTIONED ABOVE. ===**
+---
+
+**2. .**
+
+
+
+
 
 # III. Useful features we didn't have time to cover
 
