@@ -166,7 +166,6 @@ import pandas as pd
 
 words = pd.read_csv("words.csv", dtype={"word": str})
 
-print(words['word'])
 ```
 
 Finally, we replace the hard-coded list of words in the input directive of `rule sum_letter_counts` with the 'word' column from the 'words' dataframe.
@@ -190,8 +189,6 @@ At this point, your `Snakefile` should look like below.
 import pandas as pd
 
 words = pd.read_csv("words.csv", dtype={"word": str})
-
-print(words['word'])
 
 rule all:
     input:
