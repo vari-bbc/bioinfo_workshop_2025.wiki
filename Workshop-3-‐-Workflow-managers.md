@@ -266,6 +266,26 @@ sbatch -p workshop bin/run_snake.slurm
 
 ---
 
+**4. CHECK THAT THE WORKFLOW RAN SUCCESSFULLY.**
+
+
+---
+
+**5. LOOK AT THE RESULTS FOLDER.**
+
+
+---
+
+**6. LOOK AT THE BENCHMARKS.**
+
+
+---
+
+**7. LOOK AT THE LOGS.**
+
+
+---
+
 # III. Useful features we didn't have time to cover
 
 - Using Snakemake to run time or compute-intensive R or Python scripts.
