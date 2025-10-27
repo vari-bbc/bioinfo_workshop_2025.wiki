@@ -229,6 +229,6 @@ git clone https://github.com/vari-bbc/snakemake_template.git
 - Using Snakemake to run time or compute-intensive R or Python scripts.
 - Snakemake [plugins](https://snakemake.github.io/snakemake-plugin-catalog/index.html), such as for facilitating AWS jobs.
 - [Shadow rules](https://snakemake.readthedocs.io/en/v5.7.3/snakefiles/rules.html#shadow-rules) to isolate jobs from each other to prevent conflicts with intermediate files.
-- Using [checkpoints](https://snakemake.readthedocs.io/en/v5.7.3/snakefiles/rules.html#data-dependent-conditional-execution) to write workflows where the number and nature of output files are not known before running the workflow.
+- Using [checkpoints](https://snakemake.readthedocs.io/en/v5.7.3/snakefiles/rules.html#data-dependent-conditional-execution) to write workflows where the number and nature of output files may be unknown before running the workflow.
 
 
