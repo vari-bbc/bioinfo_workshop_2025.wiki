@@ -252,11 +252,22 @@ snakemake -np
 
 **3. USING A CONFIG FILE.**
 
-A config file allows users to control specific settings for the workflow. In Snakemake, config files are read in using the `config:` directive. Subsequently, config settings can be accessed in the workflow using `config["item_id"]`.
+A config file allows users to control specific settings for the workflow. 
+
+```
+cat config/config.yaml
+```
+
+In Snakemake, config files are read in using the `config:` directive.
 
 ```
 grep 'config' workflow/Snakefile
-head config/config.yaml
+```
+
+Subsequently, config settings can be accessed in the workflow using `config["item_id"]`. For example, see how the samplesheet specified in `config/config.yaml` is imported. 
+
+```
+head -n 11  workflow/rules/common.smk
 ```
 
 ---
@@ -271,14 +282,23 @@ column -ts $'\t' config/samples.tsv
 
 **5. A NEW WAY TO ORGANIZE RULES**
 
+Instead of putting all the rules into `Snakefile`, they can be specified in standalone .smk files then imported in the `Snakefile` using `include:`.
+
 ```
 grep 'include' workflow/Snakefile
+```
+
+Then look at the contents of one of the .smk files that are imported.
+
+```
 cat workflow/rules/helloworld.smk
 ```
 
 ---
 
 **6. LOOK AT SOME NEW RULE DIRECTIVES**
+
+We will discuss what some of these do.
 
 ```
 grep -A 31 'rule fastqc' workflow/rules/qc.smk
@@ -304,6 +324,14 @@ sbatch -p workshop bin/run_snake.slurm
 
 **8. CHECK THAT THE WORKFLOW RAN SUCCESSFULLY.**
 
+While a workflow is running, you can use the usual SLURM commands, such as `squeue`, to check on progress. Note that there is the main job that we submitted ourselves above, and also task-specific jobs submitted by Snakemake.
+
+```
+squeue -u <user.name>
+```
+
+After all jobs are completed, always check that the workflow finished successfully by ensuring that the bottom of the job log says "n of n steps(100%) done", where 'n' is the total number of jobs run by Snakemake.
+
 ```
 tail snake_workflow.e
 ```
@@ -321,11 +349,11 @@ head -n 999 results/helloworld*/helloworld.txt
 
 **10. LOOK AT THE BENCHMARKS.**
 
+See [here](https://snakemake.readthedocs.io/en/stable/snakefiles/rules.html#benchmark-rules) for the meaning of each column.
+
 ```
 column -ts $'\t' benchmarks/multiqc/multiqc.txt
 ```
-
-See [here](https://snakemake.readthedocs.io/en/stable/snakefiles/rules.html#benchmark-rules) for the meaning of each column.
 
 ---
 
