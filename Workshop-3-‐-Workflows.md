@@ -208,13 +208,12 @@ After confirming that your workflow looks like the above code and that a dry run
 
 # II. Using a fully featured Snakemake workflow
 
-In [Section I](#I.-A-workflow-to-count-the-number-of-letters-in-a-word), we demonstrated the core concepts underlying a Snakemake workflow, such as tracking the provenance of results and automated organization of workflow steps to produce desired final results. In this section, we will download and interact with a ready-built Snakemake workflow to showcase some other highly useful Snakemake features and to demonstrate how to use a BBC template to make it easier to make new Snakemake workflows.
+In [Section I](#I.-A-workflow-to-count-the-number-of-letters-in-a-word), we demonstrated the core concepts underlying a Snakemake workflow, such as tracking the provenance of results and automated organization of workflow steps to produce desired final results. In this section, we will download and interact with a ready-built Snakemake workflow to showcase some other highly useful Snakemake features, including:
 
 - Automated submission of SLURM jobs.
 - Automatic benchmarking of runtime and CPU time.
 - Organization of output logs of each job.
 - Specification of software environments via environment modules or conda or singularity.
-- Running R and Python scripts.
 
 
 
