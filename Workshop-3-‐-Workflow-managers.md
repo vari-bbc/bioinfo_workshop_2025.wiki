@@ -16,7 +16,7 @@ Ultimately, we think that learning both workflow managers can be beneficial, sim
 > [!IMPORTANT]
 > "Rule all" specifies the desired targets. Snakemake looks at the input and output of all available rules to determine the sequence of rules to run in order to create the targets.
 
-<img width="600" height="300" alt="Picture2" src="https://github.com/user-attachments/assets/0bf4f661-fce9-43ea-b13e-bf838da4b4a3" />
+<img width="600" height="300" alt="Picture2" src="https://github.com/user-attachments/assets/926a7136-d2f1-4fc8-9f66-9700dd4bb2c4" />
 
 ---
 
