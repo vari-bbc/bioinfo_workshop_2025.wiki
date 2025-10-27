@@ -1,6 +1,6 @@
 [Snakemake](https://snakemake.readthedocs.io/en/stable/index.html) and [Nextflow](https://www.nextflow.io/docs/latest/index.html).
 
-**ADD SHORT PREAMBLE HERE**
+**<<<ADD SHORT PREAMBLE HERE>>>**
 
 # I. A workflow to count the number of letters in a word
 
@@ -224,7 +224,7 @@ In [Section I](#I.-A-workflow-to-count-the-number-of-letters-in-a-word), we demo
 git clone https://github.com/vari-bbc/snakemake_template.git
 ```
 
-**ADD INFO ABOUT HOW TO RUN THE TEMPLATE AND EXPLAIN THE DIFFERENT COMPONENTS IN THE CONTEXT OF THE FEATURES MENTIONED ABOVE.**
+**<<<ADD INFO ABOUT HOW TO RUN THE TEMPLATE AND EXPLAIN THE DIFFERENT COMPONENTS IN THE CONTEXT OF THE FEATURES MENTIONED ABOVE.>>>**
 
 # III. Other useful features we didn't have time to cover
 
