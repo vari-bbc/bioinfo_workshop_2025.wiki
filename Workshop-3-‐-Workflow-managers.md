@@ -161,10 +161,12 @@ words = pd.read_csv("words.csv", dtype={"word": str})
 print(words['word'])
 ```
 
-Finally, we replace the hard-coded list of words with the 'word' column from the 'words' dataframe.
+Finally, we replace the hard-coded list of words in the input directive of `rule sum_letter_counts` with the 'word' column from the 'words' dataframe.
 
 ```
-
+rule sum_letter_counts:
+    input:
+        expand("results/count_letters/{prefix}.txt", prefix=words['word'])
 
 ```
 
@@ -177,6 +179,12 @@ As always, ensure your workflow is working properly by doing a dry run with `sna
 At this point, your `Snakefile` should look like below.
 
 ```
+import pandas as pd
+
+words = pd.read_csv("words.csv", dtype={"word": str})
+
+print(words['word'])
+
 rule all:
     input:
         "results/sum_letter_counts/summed.txt"
@@ -193,7 +201,7 @@ rule count_letters:
 
 rule sum_letter_counts:
     input:
-        expand("results/count_letters/{prefix}.txt", prefix=["michigan","science","medical","workflows","easy"])
+        expand("results/count_letters/{prefix}.txt", prefix=words['word'])
     output:
         "results/sum_letter_counts/summed.txt"
     shell:
