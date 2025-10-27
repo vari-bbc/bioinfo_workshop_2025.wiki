@@ -240,7 +240,7 @@ git clone https://github.com/vari-bbc/snakemake_template.git
 
 **=== ADD INFO ABOUT HOW TO RUN THE TEMPLATE AND EXPLAIN THE DIFFERENT COMPONENTS IN THE CONTEXT OF THE FEATURES MENTIONED ABOVE. ===**
 
-# III. Other useful features we didn't have time to cover
+# III. Useful features we didn't have time to cover
 
 - Using Snakemake to run time or compute-intensive R or Python scripts.
 - Other Snakemake [plugins](https://snakemake.github.io/snakemake-plugin-catalog/index.html), such as for facilitating AWS jobs.
