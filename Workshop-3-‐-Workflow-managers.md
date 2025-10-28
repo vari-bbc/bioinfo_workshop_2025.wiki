@@ -223,7 +223,7 @@ After confirming that your workflow looks like the above code and that a dry run
 
 # II. Going beyond the basic Snakemake features
 
-In [Section I](#I.-A-workflow-to-count-the-number-of-letters-in-a-word), we demonstrated the core concepts underlying a Snakemake workflow, such as tracking the provenance of results and automated organization of workflow steps to produce desired final results. In this section, we will download and interact with a ready-built Snakemake workflow to showcase some other highly useful Snakemake features, including:
+In [Section I](#i-a-workflow-to-count-the-number-of-letters-in-a-word), we demonstrated the core concepts underlying a Snakemake workflow, such as tracking the provenance of results and automated organization of workflow steps to produce desired final results. In this section, we will download and interact with a ready-built Snakemake workflow to showcase some other highly useful Snakemake features, including:
 
 - Automated submission of SLURM jobs using the [generic cluster plugin](https://snakemake.github.io/snakemake-plugin-catalog/plugins/executor/cluster-generic.html).
 - Automatic benchmarking of runtime and CPU time.
