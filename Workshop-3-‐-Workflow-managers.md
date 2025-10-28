@@ -379,7 +379,7 @@ cat logs/slurm/helloworld_docker/log.e
 cat logs/slurm/fastqc/sample1_R1.e
 ```
 
-See how this changes if you change the value of `software-deployment-method:` from 'env-modules' to 'apptainer' in the `profile/generic_slurm/config.v9+.yaml` file; rerun the workflow by removing the `results` folder and using `sbatch -p workshop bin/run_snake.slurm` again.
+See how this changes if you change the value of `software-deployment-method:` in the `profile/generic_slurm/config.v9+.yaml` file from 'env-modules' to 'apptainer'; rerun the workflow by removing the `results` folder and using `sbatch -p workshop bin/run_snake.slurm` again.
 
 ---
 
