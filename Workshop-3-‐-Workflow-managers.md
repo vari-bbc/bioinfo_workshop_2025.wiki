@@ -372,12 +372,14 @@ Look at the logs for the workflow commands themselves.
 cat logs/multiqc/multiqc.e
 ```
 
-Look at the logs from the SLURM scheduler and from Snakemake. Look for the "Activating environment modules..." line in `logs/slurm/fastqc/sample1_R1.e` which tells you that Snakemake is using fastQC from the environment module. See how this changes if you change the value of `software-deployment-method:` from 'env-modules' to 'apptainer' in the `profile/generic_slurm/config.v9+.yaml` file; rerun the workflow by removing the `results` folder and using `sbatch -p workshop bin/run_snake.slurm` again.
+Look at the logs from the SLURM scheduler and from Snakemake. Look for the "Activating environment modules..." line in `logs/slurm/fastqc/sample1_R1.e` which tells you that Snakemake is using fastQC from the environment module. 
 
 ```
 cat logs/slurm/helloworld_docker/log.e
 cat logs/slurm/fastqc/sample1_R1.e
 ```
+
+See how this changes if you change the value of `software-deployment-method:` from 'env-modules' to 'apptainer' in the `profile/generic_slurm/config.v9+.yaml` file; rerun the workflow by removing the `results` folder and using `sbatch -p workshop bin/run_snake.slurm` again.
 
 ---
 
