@@ -97,7 +97,7 @@ rule all:
 
 **4. LET'S ADD ANOTHER RULE TO THE SNAKEFILE.**
 
-Copy the rule below into Snakefile.
+Copy the rule below into Snakefile. This rule uses awk to sum the counts of the different words (see Workshop 1 for the [awk tutorial](https://github.com/vari-bbc/bioinfo_workshop_2025/wiki/Workshop-1B%E2%80%90-Command%E2%80%90line-tips-and-tricks#editing-files-with-awk)).
 
 > [!TIP]
 > Note how the braces for the awk command have to be escaped by enclosing them in a second pair of braces. This tells Snakemake not to try to substitute the contents enclosed by the braces.
