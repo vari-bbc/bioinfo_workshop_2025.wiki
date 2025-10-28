@@ -281,6 +281,8 @@ head -n 11  workflow/rules/common.smk
 
 **4. LOOK AT THE SAMPLESHEET**
 
+We can use the `column` command to print the tsv file with consistent column spacing.
+
 ```
 column -ts $'\t' config/samples.tsv
 ```
