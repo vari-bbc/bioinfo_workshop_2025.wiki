@@ -24,6 +24,8 @@ In this section, we will demonstrate the core concepts of Snakemake using a very
 
 **2. LET'S MAKE A SNAKEMAKE WORKFLOW.**
 
+0. Like the previous workshops, navigate to `/varidata/researchtemp/hpctmp/bbc_workshop_2025/day3A/` and make a new folder with your name.
+
 1. Copy the code below into a new file and name it `Snakefile`.
 
 ```
