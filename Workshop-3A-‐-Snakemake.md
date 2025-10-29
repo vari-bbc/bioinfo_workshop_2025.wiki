@@ -234,7 +234,7 @@ Note how Snakemake runs `rule count_letters` for the new word, but not the other
 
 The `wc` help section indicates that the correct option is actually `-m`. How can we compare the results of `wc -m` to that of `wc -c`?
 
-2. First, we will introduce a new directive called `params:`, which, as the name suggests, is used to store the parameters for the commands in a rule.
+2. First, we will introduce a new directive called `params:`, which, as the name suggests, is used to store the parameters for the commands in a rule (in fact, entire commands can go into `params:`).
 
 In your `rule count_letters`, add the `params:` directive as shown below, and modify the `wc` invocation in the `shell:` directive to use the value in `params.wc_arg` instead of the hard-coded `-c`. Verify that the workflow performs the same as before by deleting `results` and doing a dry run.
 
