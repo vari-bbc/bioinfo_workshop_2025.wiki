@@ -262,6 +262,9 @@ rule all:
 
 4. Modify the `output:` and `input:` directives in `rule sum_letter_counts` to produce the new summed output requested in `rule all` and to request the input required to produce that new output, respectively.
 
+<details>
+<summary><b>Click for solution.</b></summary>
+
 ```
 rule sum_letter_counts:
     input:
@@ -274,6 +277,8 @@ rule sum_letter_counts:
 
         """
 ```
+
+</details>
 
 5. Similarly, we need to make changes to the `output:` and `params:` directives in `rule count_letters`. For the `params` section, we can use a Python function to supply the `-c` or `-m` argument when `wildcard.wc_invoc` is `wcc` or `wcm` respectively. 
 
