@@ -356,7 +356,7 @@ head results/sum_letter_counts/wc*/*
 head results/count_letters/*/*
 ```
 
-Alternatively, we can use GNU parallel to print the two types of counts for each word next to each other for easy comparison.
+Alternatively, we can use [GNU parallel](https://github.com/vari-bbc/bioinfo_workshop_2025/wiki/Workshop-1A-%E2%80%90-Advanced-Tool-Tips-and-Tricks#gnu-parallel) to print the two types of counts for each word next to each other for easy comparison.
 
 ```
 module load bbc2/parallel/parallel-20240922
