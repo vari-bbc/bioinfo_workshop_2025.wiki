@@ -376,7 +376,7 @@ In [Section I](#i-a-workflow-to-count-the-number-of-letters-in-a-word), we demon
 - Automated submission of SLURM jobs using the [generic cluster plugin](https://snakemake.github.io/snakemake-plugin-catalog/plugins/executor/cluster-generic.html).
 - Automatic benchmarking of runtime and CPU time.
 - Organization of output logs of each job.
-- Specification of software environments via environment modules or [conda](https://github.com/vari-bbc/bioinfo_workshop_2025/wiki/Workshop-2A-%E2%80%90-Environments,-Containers,-and-Reproducibility#conda) or [singularity/apptainer](https://github.com/vari-bbc/bioinfo_workshop_2025/wiki/Workshop-2A-%E2%80%90-Environments,-Containers,-and-Reproducibility#docker--singularity-on-vais-hpc); using Snakemake profiles to choose which "software deployment method" (SDM) to use.
+- Specification of software environments via [environment modules](https://github.com/vari-bbc/bioinfo_workshop_2025/wiki/Workshop-2A-%E2%80%90-Environments,-Containers,-and-Reproducibility#linux-environment-modules) or [conda](https://github.com/vari-bbc/bioinfo_workshop_2025/wiki/Workshop-2A-%E2%80%90-Environments,-Containers,-and-Reproducibility#conda) or [singularity/apptainer](https://github.com/vari-bbc/bioinfo_workshop_2025/wiki/Workshop-2A-%E2%80%90-Environments,-Containers,-and-Reproducibility#docker--singularity-on-vais-hpc); using Snakemake profiles to choose which "software deployment method" (SDM) to use.
 
 > [!WARNING]
 > If you wish to use conda environments, it is recommended to install Snakemake in a conda environment instead of using the BBC's Snakemake environment module.
