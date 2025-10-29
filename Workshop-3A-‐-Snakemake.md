@@ -300,7 +300,7 @@ def pick_wc(wildcards):
     elif (wildcards.wc_invoc == "wcm"):
         return "-m"
     else:
-        raise InvalidInputError("Invalid wc_invoc wildcard value.")
+        raise Exception("Invalid wc_invoc wildcard value.")
 ```
 
 7. Your `Snakefile` should now look like this.
