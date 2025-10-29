@@ -222,7 +222,7 @@ After confirming that your workflow looks like the above code and that a dry run
 
 ---
 
-**8. USING FUNCTIONS FOR PARAMETERS (OR INPUT)**
+**8. USING FUNCTIONS FOR PARAMETERS (OR INPUT).**
 
 Look at the help for `wc` using the command `wc --help`. So far we have been using `wc -c` to count the letters in our words, but the help section of `wc` indicates that `wc -c` actually counts bytes, not characters. It turns out `wc -c` may give a value higher than the number of letters (characters) if there are non-ASCII characters.
 
