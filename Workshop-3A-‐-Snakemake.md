@@ -232,7 +232,9 @@ Note how Snakemake runs `rule count_letters` for the new word, but not the other
 
 The `wc` help section indicates that the correct option is actually `-m`. How can we compare the results of `wc -m` to that of `wc -c`?
 
-2. First, we will introduce a new directive called `params:`, which, as the name suggests, is used to store the parameters for the commands in a rule. In your `rule count_letters`, add the `params:` directive as shown below, and modify the `wc` invocation in the `shell:` directive to use the value in `params.wc_arg` instead of the hard-coded `-c`. Verify that the workflow performs the same as before by deleting `results` and doing a dry run.
+2. First, we will introduce a new directive called `params:`, which, as the name suggests, is used to store the parameters for the commands in a rule.
+
+In your `rule count_letters`, add the `params:` directive as shown below, and modify the `wc` invocation in the `shell:` directive to use the value in `params.wc_arg` instead of the hard-coded `-c`. Verify that the workflow performs the same as before by deleting `results` and doing a dry run.
 
 ```
 rule count_letters:
@@ -271,7 +273,7 @@ rule sum_letter_counts:
         """
 ```
 
-5. Similarly, we need to make changes to the `output:` and `params:` directives in `rule count_letters`. For the `params` section, we can use a Python function to supply the `-c` or `-m` argument when wildcard.wc_invoc is `wcc` or `wcm` respectively. 
+5. Similarly, we need to make changes to the `output:` and `params:` directives in `rule count_letters`. For the `params` section, we can use a Python function to supply the `-c` or `-m` argument when `wildcard.wc_invoc` is `wcc` or `wcm` respectively. 
 
 ```
 rule count_letters:
