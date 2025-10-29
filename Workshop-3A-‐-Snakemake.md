@@ -389,17 +389,15 @@ Ensure you are in your `/varidata/researchtemp/hpctmp/bbc_workshop_2025/day3A/<u
 git clone https://github.com/vari-bbc/snakemake_template.git
 ```
 
----
-
-**2. AS ALWAYS, DO A DRY RUN TO SEE WHAT THE WORKFLOW DOES.**
-
-First, change directory into the repo that you just downloaded.
+Then, change directory into the repo that you just downloaded.
 
 ```
 cd snakemake_template
 ```
 
-Then, do the dry run.
+---
+
+**2. AS ALWAYS, DO A DRY RUN TO SEE WHAT THE WORKFLOW DOES.**
 
 ```
 snakemake -np
