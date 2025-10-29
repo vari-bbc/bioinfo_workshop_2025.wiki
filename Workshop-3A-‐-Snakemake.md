@@ -353,7 +353,15 @@ rule sum_letter_counts:
 ```
 head results/sum_letter_counts/wc*/*
 
-head results/count_letters/wc*/caf*
+head results/count_letters/*/*
+```
+
+Alternatively, we can use GNU parallel to print the two types of counts for each word next to each other for easy comparison.
+
+```
+module load bbc2/parallel/parallel-20240922
+
+ls -1 results/count_letters/wcc/ | parallel -j 4 -k --will-cite "head results/count_letters/wcc/{} results/count_letters/wcm/{}; echo '##############'"
 ```
 
 # II. Going beyond the basic Snakemake features
