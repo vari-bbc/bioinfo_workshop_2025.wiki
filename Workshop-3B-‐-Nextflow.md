@@ -243,3 +243,52 @@ In the Snakemake version, you load `words.csv` with pandas and use that DataFram
 In the Nextflow version,  a channel loads `words.csv`, splits it into rows, maps to the word column, and each element on that channel triggers a `COUNT_LETTERS` task. For this example, we used `.view` to check the elements of value that is being passed through the channel. The `SUM_LETTER_COUNTS` process expects file paths; using `collect()` groups all emitted paths into a single batch so they can be summed at once. 
 
 This highlights the core difference: Snakemake generates many targets with wildcards and file patterns, while Nextflow drives parallelism through channels and operators that transform and group data as it flows.
+
+
+
+##  Check a pre-built workflow
+
+```bash
+git clone https://github.com/vari-bbc/nextflow_template.git
+```
+
+
+## `nf-core`: Reusable Nextflow Pipelines
+
+>`nf-core` is a community-driven collection of high-quality Nextflow pipelines that follow consistent structure, testing, and documentation standards. Each pipeline is designed for reproducibility, portability, and scalability, making it easy to run complex analyses across different computing environments with minimal setup.
+
+You can browse and install pipelines directly from the command line:
+
+```bash
+pip install nf-core
+nf-core list
+nf-core launch nf-core/rnaseq
+```
+
+Once launched, you can execute it as a regular Nextflow workflow, choosing appropriate configuration profiles and environment:
+
+You can check the website to check in-depth documentation on how to run, what parameters to change, how's the output 
+
+```text
+https://nf-co.re
+```
+
+## Learning Resources
+
+- Official Documentation
+
+  - [Nextflow Documentation](https://www.nextflow.io/docs/latest/index.html)
+    
+  - [Nextflow DSL2 Guide](https://www.nextflow.io/docs/latest/dsl2.html)
+    
+  - [nf-core Tutorials](https://nf-co.re/usage/tutorials)
+    
+
+- Tutorials and Courses
+
+  - [Seqera Labs Training Hub](https://training.seqera.io/)
+    
+  - [Nextflow Academy (free intro course)](https://training.nextflow.io/)
+    
+  - [nf-core YouTube Channel](https://www.youtube.com/c/nf-core)
+    
