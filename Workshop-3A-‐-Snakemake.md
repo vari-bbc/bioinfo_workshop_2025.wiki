@@ -220,6 +220,137 @@ After confirming that your workflow looks like the above code and that a dry run
 
 <img width="153" height="251" alt="rulegraph" src="https://github.com/user-attachments/assets/979dc174-c734-402b-aa87-1f7a1ca2f4ca" />
 
+---
+
+**8. USING FUNCTIONS FOR PARAMETERS (OR INPUT)**
+
+Look at the help for `wc` using the command `wc --help`. So far we have been using `wc -c` to count the letters in our words, but the help section of `wc` indicates that `wc -c` actually counts bytes, not characters. It turns out `wc -c` may give a value higher than the number of letters (characters) if there are non-ASCII characters.
+
+1. To demonstrate this, add the word `café` to the bottom of `words.csv`. Now, run `snakemake --cores 2`.
+
+Note how Snakemake runs `rule count_letters` for the new word, but not the other words that were already processed, and 'knows' that `rule sum_letter_counts` needs to be rerun to account for the new word. Look at the result for the new word with `cat results/count_letters/café.txt`.
+
+The `wc` help section indicates that the correct option is actually `-m`. How can we compare the results of `wc -m` to that of `wc -c`?
+
+2. First, we will introduce a new directive called `params:`, which, as the name suggests, is used to store the parameters for the commands in a rule. In your `rule count_letters`, add the `params:` directive as shown below, and modify the `wc` invocation in the `shell:` directive to use the value in `params.wc_arg` instead of the hard-coded `-c`. Verify that the workflow performs the same as before by deleting `results` and doing a dry run.
+
+```
+rule count_letters:
+    input:
+    output:
+        "results/count_letters/{word}.txt"
+    params:
+        wc_arg = "-c"
+    shell:
+        """
+        printf "{wildcards.word}" | wc {params.wc_arg} > {output}
+
+        """
+```
+
+3. Modify `rule all` to indicate that we want separate folders for the `wc -c` counts and the `wc -m` counts.
+
+```
+rule all:
+    input:
+        expand("results/sum_letter_counts/{wc_invoc}/summed.txt", wc_invoc=['wcm','wcc'])
+```
+
+4. Modify the `output:` and `input:` directives in `rule sum_letter_counts` to produce the new summed output requested in `rule all` and to request the input required to produce that new output, respectively.
+
+```
+rule sum_letter_counts:
+    input:
+        expand("results/count_letters/{{wc_invoc}}/{prefix}.txt", prefix=words['word'])
+    output:
+        "results/sum_letter_counts/{wc_invoc}/summed.txt"
+    shell:
+        """
+        cat {input} | awk '{{sum += $1}} END {{print "Total:", sum}}' > {output}
+
+        """
+```
+
+5. Similarly, we need to make changes to the `output:` and `params:` directives in `rule count_letters`. For the `params` section, we can use a Python function to supply the `-c` or `-m` argument when wildcard.wc_invoc is `wcc` or `wcm` respectively. 
+
+```
+rule count_letters:
+    input:
+    output:
+        "results/count_letters/{wc_invoc}/{word}.txt"
+    params:
+        wc_arg = pick_wc
+    shell:
+        """
+        printf "{wildcards.word}" | wc {params.wc_arg} > {output}
+
+        """
+```
+
+6. We need to add the `pick_wc` function that will supply the correct `wc` argument. This function must be defined before `rule count_letters` which calls it.
+
+```
+def pick_wc(wildcards):
+    if (wildcards.wc_invoc == "wcc"):
+        return "-c"
+    elif (wildcards.wc_invoc == "wcm"):
+        return "-m"
+    else:
+        raise InvalidInputError("Invalid wc_invoc wildcard value.")
+```
+
+7. Your `Snakefile` should now look like this.
+
+```
+import pandas as pd
+
+words = pd.read_csv("words.csv", dtype={"word": str})
+
+rule all:
+    input:
+        expand("results/sum_letter_counts/{wc_invoc}/summed.txt", wc_invoc=['wcm','wcc'])
+
+def pick_wc(wildcards):
+    if (wildcards.wc_invoc == "wcc"):
+        return "-c"
+    elif (wildcards.wc_invoc == "wcm"):
+        return "-m"
+    else:
+        raise InvalidInputError("Invalid wc_invoc wildcard value.")
+
+rule count_letters:
+    input:
+    output:
+        "results/count_letters/{wc_invoc}/{word}.txt"
+    params:
+        wc_arg = pick_wc
+    shell:
+        """
+        printf "{wildcards.word}" | wc {params.wc_arg} > {output}
+
+        """
+
+rule sum_letter_counts:
+    input:
+        expand("results/count_letters/{{wc_invoc}}/{prefix}.txt", prefix=words['word'])
+    output:
+        "results/sum_letter_counts/{wc_invoc}/summed.txt"
+    shell:
+        """
+        cat {input} | awk '{{sum += $1}} END {{print "Total:", sum}}' > {output}
+
+        """
+```
+
+8. Do a dry run, then run the updated workflow.
+
+9. Compare the results between `wc -m` and `wc -c`.
+
+```
+head results/sum_letter_counts/wc*/*
+
+head results/count_letters/wc*/caf*
+```
 
 # II. Going beyond the basic Snakemake features
 
