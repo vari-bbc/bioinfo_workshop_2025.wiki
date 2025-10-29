@@ -383,6 +383,8 @@ In [Section I](#i-a-workflow-to-count-the-number-of-letters-in-a-word), we demon
 
 **1. DOWNLOAD A PRE-BUILT WORKFLOW.**
 
+Ensure you are in your `/varidata/researchtemp/hpctmp/bbc_workshop_2025/day3A/<user.name>` folder. Then, clone the [snakemake_template](https://github.com/vari-bbc/snakemake_template) repo using the following command.
+
 ```
 git clone https://github.com/vari-bbc/snakemake_template.git
 ```
